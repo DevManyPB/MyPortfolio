@@ -1,538 +1,317 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="nojs" data-skin="gris">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="DevManyPB — Roblox Developer & UI Designer with 8+ years of experience. Expert in Roblox Studio programming, game systems, and futuristic UI design. Hire a professional Roblox developer for your next project.">
-    <meta name="keywords" content="DevManyPB, DevMany, roblox developer, roblox programmer, roblox ui designer, roblox studio, roblox game development, roblox scripting, lua programmer, roblox portfolio, roblox systems, game ui design">
-    <meta name="author" content="DevManyPB">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://devmany.online/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevManyPB | Roblox game developer: code, UI and animation</title>
+<meta name="description" content="Roblox developer taking commissions. I made Steal A Ragdoll, the fishing game BOAT and SyncRbx, which links VS Code with Roblox Studio. Discord: .devmany">
+<link rel="canonical" href="https://devmanypb.github.io/MyPortfolio/">
+<meta name="theme-color" content="#E6E9F3">
 
-    <meta property="og:title" content="DevManyPB — Roblox Developer & UI Designer Portfolio">
-    <meta property="og:description" content="Professional Roblox developer with 8+ years creating immersive game systems and futuristic interfaces. Specializing in Roblox Studio programming and UI design.">
-    <meta property="og:image" content="https://devmany.online/img/Foto.png">
-    <meta property="og:url" content="https://devmany.online/">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="DevManyPB Portfolio">
-    <meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevManyPB">
+<meta property="og:url" content="https://devmanypb.github.io/MyPortfolio/">
+<meta property="og:title" content="DevManyPB | I make Roblox games: code, UI and animation">
+<meta property="og:description" content="Steal A Ragdoll, BOAT and SyncRbx. Taking commissions on Discord: .devmany">
+<meta property="og:image" content="https://devmanypb.github.io/MyPortfolio/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DevManyPB: Steal A Ragdoll and BOAT, side by side">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@DevManyPB">
 
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="DevManyPB — Roblox Developer & UI Designer">
-    <meta name="twitter:description" content="Professional Roblox developer with 8+ years creating immersive game systems and futuristic interfaces.">
-    <meta name="twitter:image" content="https://devmany.online/img/Foto.png">
-    <meta name="twitter:creator" content="@DevManyPB">
+<link rel="icon" href="img/icono-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/style.css">
 
-    <link rel="icon" type="image/png" href="img/Foto.png">
-    <title>DevManyPB — Roblox Developer & UI Designer | Portfolio</title>
+<!-- Idioma: el que elegiste la ultima vez o, si no, el del navegador. Va aqui para que no parpadee. -->
+<script>
+(function (h) {
+  var l; try { l = localStorage.getItem('idioma') } catch (e) {}
+  h.lang = l === 'es' || l === 'en' ? l : /^es/i.test(navigator.language) ? 'es' : 'en';
+  h.className = 'js';
+})(document.documentElement);
+</script>
 
-    <!-- Preconnect for speed -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-
-    <!-- Fonts & Icons -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Space+Grotesk:wght@300;400;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Three.js Import Map -->
-    <script type="importmap">
-        {
-            "imports": {
-                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-            }
-        }
-    </script>
-
-    <!-- Single external stylesheet -->
-    <link rel="stylesheet" href="css/style.css">
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "DevManyPB",
-        "alternateName": "DevMany",
-        "url": "https://devmany.online/",
-        "image": "https://devmany.online/img/Foto.png",
-        "description": "Roblox Developer & UI Designer with 8+ years of experience building immersive game systems and futuristic interfaces.",
-        "sameAs": [
-            "https://x.com/DevManyPB",
-            "https://www.roblox.com/es/users/539504008/profile"
-        ],
-        "knowsAbout": ["Roblox Studio", "Lua Programming", "UI Design", "Game Development", "3D Modeling"],
-        "jobTitle": "Roblox Developer & UI Designer",
-        "worksFor": {
-            "@type": "Organization",
-            "name": "DevManyPB Studio"
-        }
-    }
-    </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "DevManyPB",
+  "alternateName": "DevMany",
+  "url": "https://devmanypb.github.io/MyPortfolio/",
+  "image": "https://devmanypb.github.io/MyPortfolio/img/icono-180.png",
+  "jobTitle": "Roblox game developer",
+  "description": "Roblox developer: programming, UI and animation. Author of Steal A Ragdoll, BOAT and SyncRbx.",
+  "knowsAbout": ["Roblox Studio", "Luau", "UI design", "Game development", "Animation"],
+  "knowsLanguage": ["es", "en"],
+  "sameAs": ["https://x.com/DevManyPB", "https://github.com/DevManyPB", "https://www.roblox.com/users/539504008/profile"]
+}
+</script>
 </head>
-
 <body>
 
-    <noscript>
-        <div style="position:fixed;inset:0;background:#030306;color:#fff;display:flex;align-items:center;justify-content:center;z-index:99999;font-family:sans-serif;text-align:center;padding:2rem;">
-            <div>
-                <h1 style="font-size:2rem;margin-bottom:1rem;">DevManyPB</h1>
-                <p style="color:#a0a5b8;">JavaScript is required to view this portfolio. Please enable JavaScript in your browser.</p>
-            </div>
-        </div>
-    </noscript>
+<a class="saltar" href="#contenido"><span class="en">Skip to content</span><span class="es">Saltar al contenido</span></a>
 
-    <!-- Custom Cursor -->
-    <div class="cursor-dot"></div>
-    <div class="cursor-circle"></div>
+<header class="barra">
+  <a class="marca t" href="#inicio"><img src="img/cara.webp" alt="" width="44" height="44">DevManyPB</a>
+  <nav aria-label="Menu">
+    <a href="#ragdoll"><span class="en">Games</span><span class="es">Juegos</span></a>
+    <a href="#ui">UI</a>
+    <a href="#sistemas"><span class="en">Systems</span><span class="es">Sistemas</span></a>
+    <a href="#sync">SyncRbx</a>
+  </nav>
+  <button class="idioma" id="idioma" type="button" aria-label="ES, cambiar a español" data-es="EN, switch to English"><span class="en" lang="es">ES</span><span class="es" lang="en">EN</span></button>
+  <a class="bot s" href="#contacto"><span class="en">Hire me</span><span class="es">Contrátame</span></a>
+</header>
 
-    <!-- 3D Background Canvas -->
-    <div id="three-canvas-container"></div>
+<main id="contenido">
 
-    <!-- Navigation -->
-    <nav id="navbar">
+<!-- ==================== PORTADA ==================== -->
+<div data-s="gris" class="portada" id="inicio">
+  <div class="lema">
+    <h1 class="t"><span class="en">I make Roblox games: code, UI and animation.</span><span class="es">Hago juegos de Roblox: código, UI y animación.</span></h1>
+  </div>
+  <div class="duo">
+    <a class="mitad uno" href="#ragdoll">
+      <div class="foto"><img src="img/ragdoll-portada-960.webp" srcset="img/ragdoll-portada-960.webp 960w, img/ragdoll-portada-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 53vw" width="1600" height="900" fetchpriority="high" alt="A plain ragdoll earning $10 per second next to Star Whale, which earns 53.8 billion" data-es="Un ragdoll gris que da 10 dólares por segundo junto a Star Whale, que da 53.800 millones"></div>
+      <div class="pie verde"><b class="t">Steal A Ragdoll</b><small><span class="en">I made all of it<br>27,000+ visits</span><span class="es">Lo hice entero<br>+27.000 visitas</span></small></div>
+    </a>
+    <a class="mitad dos" href="#boat">
+      <div class="foto"><img src="img/boat-portada-960.webp" srcset="img/boat-portada-960.webp 960w, img/boat-portada-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 53vw" width="1600" height="900" fetchpriority="high" alt="A captain hauling in a giant fish with a coral crown" data-es="Un capitán tira de la caña para sacar un pez gigante con corona de coral"></div>
+      <div class="pie azul"><b class="t">BOAT</b><small><span class="en">My own game<br>36 fish, 4 zones</span><span class="es">Mi propio juego<br>36 peces, 4 zonas</span></small></div>
+    </a>
+    <svg class="linea" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <g class="h"><line class="n" x1="52.6" y1="-4" x2="47.4" y2="104"/><line class="w" x1="52.6" y1="-4" x2="47.4" y2="104"/></g>
+      <g class="v"><line class="n" x1="-3" y1="103" x2="103" y2="-3"/><line class="w" x1="-3" y1="103" x2="103" y2="-3"/></g>
+    </svg>
+  </div>
+</div>
 
-        <div class="nav-links">
-            <a href="#projects" class="hover-target" data-i18n="nav_projects" aria-label="Proyectos">Proyectos</a>
-            <a href="#about" class="hover-target" data-i18n="nav_about" aria-label="Sobre mí">Sobre Mí</a>
-            <a href="#ui-design" class="hover-target" data-i18n="nav_ui" aria-label="Diseño UI">UI Design</a>
-            <a href="#systems" class="hover-target" data-i18n="nav_systems" aria-label="Sistemas">Sistemas</a>
-            <button class="lang-btn hover-target" id="langToggle" aria-label="Switch language">ES</button>
-        </div>
-        <div class="hamburger hover-target" aria-label="Menú de navegación">
-            <span></span><span></span><span></span>
-        </div>
-    </nav>
+<!-- ==================== QUIEN SOY ==================== -->
+<section data-s="gris" class="yo">
+  <p class="frase en">I'm DevMany. I made all of <a class="k k1" href="#ragdoll">Steal A Ragdoll</a>, <a class="k k2" href="#boat">BOAT</a> is my fishing game, and I built <a class="k k3" href="#sync">SyncRbx</a> to link VS Code with Roblox Studio. I've been making games since 2018, and I'm <a class="sub1" href="#contacto">taking commissions</a> right now.</p>
+  <p class="frase es">Soy DevMany. <a class="k k1" href="#ragdoll">Steal A Ragdoll</a> lo hice entero, <a class="k k2" href="#boat">BOAT</a> es mi juego de pesca y creé <a class="k k3" href="#sync">SyncRbx</a> para unir VS Code con Roblox Studio. Hago juegos desde 2018 y ahora mismo <a class="sub1" href="#contacto">acepto encargos</a>.</p>
+  <img class="av" src="img/avatar.webp" width="317" height="624" alt="DevManyPB's Roblox avatar: black cowboy hat and suit" data-es="El avatar de DevManyPB en Roblox: sombrero vaquero negro y traje">
+</section>
 
-    <!-- Hero Section -->
-    <header id="hero">
-        <div class="hero-content">
-            <div class="hero-spacer"></div>
-            <div class="hero-character gsap-hero">
-                <img src="img/Foto.png" alt="DevManyPB NPC" class="hero-character-img" loading="lazy">
-            </div>
-            <h1 class="hero-title gsap-hero">DevManyPB</h1>
-            <h2 class="hero-subtitle" id="typewriter"></h2>
-            <div class="hero-socials gsap-hero">
-                <a href="https://x.com/DevManyPB" target="_blank" rel="noopener noreferrer" class="hover-target" aria-label="Twitter / X">
-                    <i class="fa-brands fa-x-twitter"></i> Twitter
-                </a>
-                <a href="https://www.roblox.com/es/users/539504008/profile" target="_blank" rel="noopener noreferrer" class="hover-target" aria-label="Perfil de Roblox">
-                    <i class="fa-solid fa-gamepad"></i> Roblox
-                </a>
-            </div>
-            <a href="#projects" class="btn-primary gsap-hero hover-target" data-i18n="hero_btn">Ver mi trabajo</a>
-        </div>
-        <!-- Scroll indicator -->
-        <div class="scroll-indicator">
-            <div class="scroll-line"></div>
-        </div>
-    </header>
+<!-- ==================== STEAL A RAGDOLL ==================== -->
+<section data-s="ragdoll" id="ragdoll">
+  <h2 class="t nomr">Steal A Ragdoll</h2>
 
-    <!-- Image Lightbox Modal -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de imágenes">
-        <button class="lightbox-close" id="lightbox-close" aria-label="Cerrar visor"><i class="fa-solid fa-xmark"></i></button>
-        <button class="lightbox-prev" id="lightbox-prev" aria-label="Imagen anterior"><i class="fa-solid fa-chevron-left"></i></button>
-        <button class="lightbox-next" id="lightbox-next" aria-label="Siguiente imagen"><i class="fa-solid fa-chevron-right"></i></button>
-        <div class="lightbox-content">
-            <img id="lightbox-img" src="" alt="">
-        </div>
-        <div class="lightbox-counter" id="lightbox-counter"></div>
+  <!-- La persecucion: cada personaje lleva su sitio (--x), alto (--h), velocidad (--v) y paso (--f); --xm y --hm son los del movil -->
+  <div class="sang caza" id="caza" aria-hidden="true">
+    <img src="img/yeti.webp" alt="" width="665" height="521" loading="lazy" style="--x:69vw;--h:97%;--xm:134vw;--hm:96%;--v:50;--f:2.1rad">
+    <img src="img/pirata.webp" alt="" width="770" height="683" loading="lazy" style="--x:47vw;--h:94%;--xm:89vw;--hm:94%;--v:42;--f:1.2rad">
+    <img src="img/granjero.webp" alt="" width="531" height="577" loading="lazy" style="--x:29vw;--h:86%;--xm:52vw;--hm:88%;--v:36;--f:.5rad">
+    <img src="img/huida.webp" alt="" width="798" height="720" loading="lazy" style="--x:3vw;--h:91%;--xm:2vw;--hm:94%;--v:30;--f:0rad">
+  </div>
+  <div class="sang clip ancho">
+    <video muted loop playsinline preload="none" poster="img/ragdoll-juego.webp" width="1280" height="538" aria-label="Gameplay: stealing an egg while the farmer chases the player" data-es="Partida: el jugador roba un huevo y el granjero lo persigue">
+      <source src="video/ragdoll-av1.mp4" type='video/mp4; codecs="av01.0.05M.10"'>
+      <source src="video/ragdoll.mp4" type="video/mp4">
+    </video>
+    <button class="pausa" type="button" aria-label="Pause the videos" data-es="Parar los vídeos"><svg class="parar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg><svg class="ver" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z"/></svg></button>
+  </div>
+
+  <div class="tres">
+    <div>
+      <p class="en">You steal eggs from 10 guarded zones, outrun the guardian and hatch them. Every egg turns into a ragdoll that earns you money each second.</p>
+      <p class="es">Robas huevos en 10 zonas vigiladas, escapas del guardián y los incubas. De cada huevo sale un ragdoll que te da dinero por segundo.</p>
+      <dl>
+        <dt><span class="en">My role</span><span class="es">Mi papel</span></dt><dd><span class="en">Everything: code, UI, animation and the rest</span><span class="es">Todo: código, UI, animaciones y lo demás</span></dd>
+        <dt><span class="en">Group</span><span class="es">Grupo</span></dt><dd>Nice Games</dd>
+        <dt><span class="en">Released</span><span class="es">Publicado</span></dt><dd><span class="en">December 2026</span><span class="es">Diciembre de 2026</span></dd>
+        <dt><span class="en">Reach</span><span class="es">Alcance</span></dt><dd><span class="en">27,000+ visits and 1,400+ favorites in under two weeks</span><span class="es">+27.000 visitas y +1.400 favoritos en menos de dos semanas</span></dd>
+      </dl>
     </div>
-
-    <!-- Video Modal -->
-    <div class="video-modal" id="video-modal" role="dialog" aria-modal="true" aria-label="Reproductor de video">
-        <button class="video-modal-close" id="video-modal-close" aria-label="Cerrar video"><i class="fa-solid fa-xmark"></i></button>
-        <div class="video-modal-content">
-            <div class="modal-loader" id="modal-loader"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
-            <iframe id="video-modal-iframe" class="video-iframe" src="" allow="autoplay" allowfullscreen></iframe>
-        </div>
+    <div>
+      <h3 class="t par"><span class="en">What's inside</span><span class="es">Qué tiene dentro</span></h3>
+      <ul class="h">
+        <li><span class="en">10 guardians that chase you. The server decides every hit and who owns each egg.</span><span class="es">10 guardianes que te persiguen. El servidor decide cada golpe y de quién es cada huevo.</span></li>
+        <li><span class="en">98 ragdolls to collect, with up to 140 walking around at once on a full server.</span><span class="es">98 ragdolls para coleccionar y hasta 140 andando a la vez en un servidor lleno.</span></li>
+        <li><span class="en">UI that adapts to PC, phone, tablet and console.</span><span class="es">Interfaz que se adapta a PC, móvil, tableta y consola.</span></li>
+        <li><span class="en">Shop, passes and gifts between players. Each purchase is delivered only once.</span><span class="es">Tienda, pases y regalos entre jugadores. Cada compra se entrega una sola vez.</span></li>
+        <li><span class="en">Seasonal events that start and end on their own, by date.</span><span class="es">Eventos de temporada que empiezan y acaban solos, por fecha.</span></li>
+      </ul>
     </div>
+    <a class="bot" href="https://www.roblox.com/games/117030245660085/Steal-A-Ragdoll" target="_blank" rel="noopener"><span class="en">Play on Roblox</span><span class="es">Jugar en Roblox</span></a>
+  </div>
+  <picture>
+    <source media="(max-width: 700px)" srcset="img/mapa-movil.webp" width="800" height="800">
+    <img class="mapa" src="img/mapa-1000.webp" srcset="img/mapa-1000.webp 1000w, img/mapa-1904.webp 1904w" sizes="100vw" width="1904" height="800" loading="lazy" alt="The map from above: a farm, a western canyon, a cherry blossom valley and snowy peaks, one after another along the road" data-es="El mapa desde arriba: granja, cañón del oeste, valle de cerezos y picos nevados, uno detrás de otro a lo largo del camino">
+  </picture>
+</section>
 
+<!-- ==================== BOAT ==================== -->
+<section data-s="boat" id="boat">
+  <div class="cart" id="cart"><h2 class="t nomb">BOAT</h2><div class="agua"><img class="pez" src="img/pez.webp" alt="" width="766" height="937" loading="lazy"></div></div>
+  <div class="cifras">
+    <div><b class="t">36</b><span class="en">fish</span><span class="es">peces</span></div>
+    <div><b class="t">10</b><span class="en">boats modeled</span><span class="es">barcos modelados</span></div>
+    <div><b class="t">4</b><span class="en">zones</span><span class="es">zonas</span></div>
+    <p><span class="en">You catch fish, pack them into the hold and upgrade your boat. With weather, day and night, and a cat on board.</span><span class="es">Pescas, colocas lo que pescas en la bodega y mejoras el barco. Con clima, día y noche, y un gato a bordo.</span></p>
+    <a class="bot" href="https://www.roblox.com/games/130507637246083/BOAT" target="_blank" rel="noopener"><span class="en">Play on Roblox</span><span class="es">Jugar en Roblox</span></a>
+  </div>
+  <!-- El mismo barco de dia y de noche: dos partidas grabadas en el juego y unidas en un video. La linea sigue el corte. -->
+  <div class="sang clip partido">
+    <video muted loop playsinline preload="none" poster="img/boat-juego.webp" width="1280" height="672" aria-label="Gameplay: the same boat sails by day on the left and through a rainy night on the right" data-es="Partida: el mismo barco navega de día a la izquierda y en una noche de lluvia a la derecha">
+      <source src="video/boat-av1.mp4" type='video/mp4; codecs="av01.0.05M.10"'>
+      <source src="video/boat.mp4" type="video/mp4">
+    </video>
+    <svg class="linea fija" viewBox="0 0 1280 672" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="n" x1="701.6" y1="-27" x2="593.8" y2="699"/><line class="w" x1="701.6" y1="-27" x2="593.8" y2="699"/></svg>
+    <button class="pausa" type="button" aria-label="Pause the videos" data-es="Parar los vídeos"><svg class="parar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg><svg class="ver" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z"/></svg></button>
+  </div>
+</section>
+<section class="pano" data-s="noche">
+  <picture>
+    <source media="(max-width: 700px)" srcset="img/boat-gato-movil.webp" width="900" height="1125">
+    <img src="img/boat-gato-960.webp" srcset="img/boat-gato-960.webp 960w, img/boat-gato-1600.webp 1600w" sizes="100vw" width="1600" height="900" loading="lazy" alt="The captain and his cat on the boat at sunset" data-es="El capitán y su gato en el barco al atardecer">
+  </picture>
+</section>
 
+<!-- ==================== UI ==================== -->
+<section data-s="gris" id="ui">
+  <h2 class="t sec"><span class="en">UI design</span><span class="es">Diseño de UI</span></h2>
+  <p class="sub"><span class="en">Screens from inside the games. Click one to enlarge it.</span><span class="es">Pantallas dentro de los juegos. Toca una para ampliarla.</span></p>
+  <div class="fila">
+    <figure>
+      <button class="med entera" type="button"><img src="img/ui-boat-grada-1920.webp" srcset="img/ui-boat-grada-1000.webp 1000w, img/ui-boat-grada-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 90vw" width="1920" height="1009" loading="lazy" alt="BOAT shipyard at night: paint swatches on the left, boat stats on the right, a carousel of boats below and the harbour lit with string lights" data-es="Astillero de BOAT de noche: pinturas a la izquierda, datos del barco a la derecha, carrusel de barcos abajo y el puerto con guirnaldas de luces"></button>
+      <figcaption><b>BOAT</b><span class="en">Shipyard: spin the boat, try paints and compare stats.</span><span class="es">Astillero: giras el barco, pruebas pinturas y comparas sus datos.</span></figcaption>
+    </figure>
+  </div>
+  <div class="fila">
+    <figure>
+      <button class="med" type="button"><img src="img/ui-ragdoll.webp" width="940" height="589" loading="lazy" alt="Steal A Ragdoll index: grid of ragdolls by rarity, progress bar and rewards" data-es="Índice de Steal A Ragdoll: rejilla de ragdolls por rareza, barra de progreso y recompensas"></button>
+      <figcaption><b>Steal A Ragdoll</b><span class="en">Index: what you've hatched, what's missing and its reward.</span><span class="es">Índice: lo que ya tienes, lo que te falta y su premio.</span></figcaption>
+    </figure>
+    <figure>
+      <button class="med" type="button"><img src="img/ui-boat-coleccion.webp" width="1352" height="845" loading="lazy" alt="BOAT collection: 8 of 36 species found, a prize track and fish cards, with the missing ones as silhouettes" data-es="Colección de BOAT: 8 de 36 especies, un camino de premios y fichas de peces; los que faltan salen en silueta"></button>
+      <figcaption><b>BOAT</b><span class="en">Collection: each new species moves you closer to the next prize.</span><span class="es">Colección: cada especie nueva te acerca al siguiente premio.</span></figcaption>
+    </figure>
+  </div>
+  <div class="fila">
+    <figure>
+      <button class="med" type="button"><img src="img/ui-hormiga.webp" width="1300" height="790" loading="lazy" alt="Missions window: seven-day gift calendar, four missions with progress bars and claim buttons" data-es="Ventana de misiones: calendario de siete días, cuatro misiones con barra de progreso y botones para cobrar"></button>
+      <figcaption><b>Excava tu hormiga</b><span class="en">Missions: daily gift, progress and what's ready to claim.</span><span class="es">Misiones: regalo diario, progreso y lo que ya puedes cobrar.</span></figcaption>
+    </figure>
+    <figure>
+      <button class="med" type="button"><img src="img/ui-boat-tienda.webp" width="1388" height="867" loading="lazy" alt="BOAT's Captain's Shop: starter pack on top, two passes below and five tabs on the left" data-es="Tienda del Capitán de BOAT: pack inicial arriba, dos pases debajo y cinco pestañas a la izquierda"></button>
+      <figcaption><b>BOAT</b><span class="en">Shop: starter pack, passes, boosts and codes.</span><span class="es">Tienda: pack inicial, pases, impulsos y códigos.</span></figcaption>
+    </figure>
+  </div>
+  <div class="fila">
+    <figure>
+      <button class="med" type="button"><img src="img/ui-boat-estelas.webp" width="1201" height="753" loading="lazy" alt="BOAT trail shop at night: eight trails on the left and a boat leaving a glowing blue wake" data-es="Tienda de estelas de BOAT de noche: ocho estelas a la izquierda y un barco que deja un rastro azul brillante"></button>
+      <figcaption><b>BOAT</b><span class="en">Trail shop: the boat sails while you choose, by day or by night.</span><span class="es">Tienda de estelas: el barco navega mientras eliges, de día o de noche.</span></figcaption>
+    </figure>
+    <figure>
+      <button class="med" type="button"><img src="img/ui-boat-carga.webp" width="1201" height="753" loading="lazy" alt="BOAT loading screen: 3D boat on cartoon waves and a fish swimming along the bar" data-es="Pantalla de carga de BOAT: barco en 3D sobre olas de dibujo y un pez que nada por la barra"></button>
+      <figcaption><b>BOAT</b><span class="en">Loading screen: a fish swims along the bar.</span><span class="es">Pantalla de carga: un pez nada por la barra.</span></figcaption>
+    </figure>
+    <figure>
+      <button class="med" type="button"><img src="img/ui-shangree.webp" width="1077" height="673" loading="lazy" alt="Shangree Land main menu with three buttons" data-es="Menú principal de Shangree Land con tres botones"></button>
+      <figcaption><b>Shangree Land</b><span class="en">Main menu with the character on stage.</span><span class="es">Menú principal con el personaje en escena.</span></figcaption>
+    </figure>
+  </div>
+</section>
 
-    <!-- About Me -->
-    <section id="about">
-        <h2 class="section-title title-anim gsap-reveal" data-i18n="about_title">Sobre Mí</h2>
-        <div class="about-grid">
-            <div class="about-text gsap-reveal">
-                <p data-i18n="about_p1">Soy un desarrollador y diseñador de interfaces especializado en el ecosistema de
-                    <strong>Roblox Studio</strong>. Mi enfoque combina la lógica robusta de sistemas complejos con
-                    estéticas visuales de alto impacto.
-                </p>
-                <p data-i18n="about_p2">A lo largo de mi carrera, he creado soluciones que no solo funcionan
-                    impecablemente a nivel de rendimiento, sino que también ofrecen una experiencia de usuario
-                    inmersiva, limpia y futurista.</p>
-            </div>
-            <div class="about-stats gsap-reveal hover-target">
-                <div class="stat-number" id="years-counter">0</div>
-                <div class="stat-label" data-i18n="about_years">Años de Experiencia</div>
-            </div>
-        </div>
-    </section>
+<!-- ==================== SISTEMAS ==================== -->
+<section data-s="gris" id="sistemas">
+  <h2 class="t sec"><span class="en">Systems</span><span class="es">Sistemas</span></h2>
+  <p class="sub"><span class="en">All of it is real gameplay.</span><span class="es">Todo es juego real.</span></p>
+  <ul class="rej">
+    <li><div class="med2"><video muted loop playsinline preload="none" poster="img/sis-guardian.webp" src="video/sis-guardian.mp4" width="720" height="406" aria-label="The player runs from the guardian with an egg in hand" data-es="El jugador huye del guardián con un huevo en las manos"></video></div><h3 class="t"><span class="en">Guardians that chase you</span><span class="es">Guardianes que te persiguen</span></h3><p>Steal A Ragdoll. <span class="en">You grab an egg, the guardian wakes up and runs after you to the safe zone.</span><span class="es">Coges un huevo, el guardián se despierta y corre detrás de ti hasta la zona segura.</span></p></li>
+    <li><div class="med2"><video muted loop playsinline preload="none" poster="img/sis-huevo.webp" src="video/sis-huevo.mp4" width="720" height="406" aria-label="An egg grows, bursts and a ragdoll comes out" data-es="Un huevo crece, estalla y sale un ragdoll"></video></div><h3 class="t"><span class="en">Eggs that hatch</span><span class="es">Huevos que eclosionan</span></h3><p>Steal A Ragdoll. <span class="en">The egg shakes, bursts and a ragdoll jumps out. The rarer it is, the bigger the show.</span><span class="es">El huevo tiembla, estalla y sale el ragdoll. Cuanto más raro, más espectáculo.</span></p></li>
+    <li><div class="med2"><video muted loop playsinline preload="none" poster="img/sis-hormigas.webp" src="video/sis-hormigas.mp4" width="720" height="404" aria-label="Several ants dig in the plot next to the player" data-es="Varias hormigas cavan en la parcela junto al jugador"></video></div><h3 class="t"><span class="en">Ants that dig with you</span><span class="es">Hormigas que cavan contigo</span></h3><p>Excava tu hormiga. <span class="en">The ones you equip follow you and dig on their own in your plot.</span><span class="es">Las que equipas te siguen y cavan solas en tu parcela.</span></p></li>
+    <li><div class="med2"><img src="img/sis-bodega.webp" width="960" height="540" loading="lazy" alt="BOAT's cargo hold: a grid shaped like the hull with fish, an engine, a lamp and a fishing rod inside" data-es="La bodega de BOAT: casillas con la forma del casco, con peces, un motor, un farol y una caña dentro"></div><h3 class="t"><span class="en">A hold you have to pack</span><span class="es">Bodega por casillas</span></h3><p>BOAT. <span class="en">Fish and gear take up squares inside the hull, so you turn them and make them fit.</span><span class="es">Los peces y el equipo ocupan casillas dentro del casco: los giras y los encajas.</span></p></li>
+    <li><div class="med2"><video muted loop playsinline preload="none" poster="img/sis-golpe.webp" src="video/sis-golpe.mp4" width="720" height="406" aria-label="A bat hit knocks another player down" data-es="Un batazo tira al suelo a otro jugador"></video></div><h3 class="t"><span class="en">Ragdoll physics</span><span class="es">Física de muñeco</span></h3><p>Steal A Ragdoll. <span class="en">A bat hit drops you like a rag doll and you get up where you landed.</span><span class="es">Un batazo te tira como a un muñeco de trapo y te levantas donde caíste.</span></p></li>
+    <li><div class="med2"><video muted loop playsinline preload="none" poster="img/sis-corral.webp" src="video/sis-corral.mp4" width="720" height="406" aria-label="The pen fills with ragdolls after pressing Equip Best" data-es="El corral se llena de ragdolls al pulsar Equip Best"></video></div><h3 class="t"><span class="en">A pen full of life</span><span class="es">Un corral con vida</span></h3><p>Steal A Ragdoll. <span class="en">One button sends in your best ragdolls. They walk, trip, talk and earn money every second.</span><span class="es">Un botón mete a tus mejores ragdolls. Pasean, tropiezan, hablan y dan dinero cada segundo.</span></p></li>
+  </ul>
+</section>
 
-    <!-- Featured Projects -->
-    <section id="projects">
-        <h2 class="section-title title-anim gsap-reveal" data-i18n="projects_title">Proyectos Destacados</h2>
-        <div class="projects-grid">
-            <div class="project-card gsap-reveal">
-                <img src="https://tr.rbxcdn.com/180DAY-91f90e4f749f741aa02611bbc5b9b715/768/432/Image/Png/noFilter" alt="The Disaster"
-                    class="project-img hover-target" loading="lazy">
-                <div class="project-info">
-                    <h3 class="project-title">The Disaster</h3>
-                    <p class="project-desc" data-i18n="desc_disaster">Juego de supervivencia y desastres naturales.
-                        Enfréntate a las fuerzas de la naturaleza con sistemas avanzados y eventos dinámicos.</p>
-                    <a href="https://www.roblox.com/es/games/15846031887/The-Disaster" target="_blank" rel="noopener noreferrer"
-                        class="btn-small hover-target"><i class="fa-solid fa-play"></i> <span
-                            data-i18n="btn_play">Jugar</span></a>
-                </div>
-            </div>
-            <div class="project-card gsap-reveal">
-                <img src="https://tr.rbxcdn.com/180DAY-ed9f582d5492b827616099c050e42f03/768/432/Image/Png/noFilter"
-                    alt="Detective Jack" class="project-img hover-target" loading="lazy">
-                <div class="project-info">
-                    <h3 class="project-title">Detective Jack</h3>
-                    <p class="project-desc" data-i18n="desc_detective">Juego de misterio en un mundo digital futurista.
-                        Resuelve casos imposibles como agente de ciberseguridad atrapado en una simulación infectada por
-                        un virus.</p>
-                    <a href="https://www.roblox.com/es/games/139773744140396/Detective-Jack" target="_blank" rel="noopener noreferrer"
-                        class="btn-small hover-target"><i class="fa-solid fa-play"></i> <span
-                            data-i18n="btn_play">Jugar</span></a>
-                </div>
-            </div>
-            <div class="project-card gsap-reveal">
-                <img src="https://tr.rbxcdn.com/180DAY-5ca116c62086a84058797497740726b0/768/432/Image/Png/noFilter"
-                    alt="Evolve Simulator" class="project-img hover-target" loading="lazy">
-                <div class="project-info">
-                    <h3 class="project-title">Evolve Simulator</h3>
-                    <p class="project-desc" data-i18n="desc_evolve">Simulador de evolución: come orbes, crece, derrota
-                        jugadores y usa pociones. Sistema de progresión con guardado automático.</p>
-                    <a href="https://www.roblox.com/es/games/116255695608356/Evolve-Simulator-RELEASE" target="_blank" rel="noopener noreferrer"
-                        class="btn-small hover-target"><i class="fa-solid fa-play"></i> <span
-                            data-i18n="btn_play">Jugar</span></a>
-                </div>
-            </div>
-            <div class="project-card gsap-reveal">
-                <img src="https://tr.rbxcdn.com/180DAY-b606802bc03ff13c86c035e282e3de66/768/432/Image/Png/noFilter"
-                    alt="Blox Nights" class="project-img hover-target" loading="lazy">
-                <div class="project-info">
-                    <h3 class="project-title">Blox Nights [FNAF]</h3>
-                    <p class="project-desc" data-i18n="desc_blox">Experiencia de terror inspirada en FNAF. Programación
-                        de sistemas, animatrónicos y mecánicas de supervivencia inmersivas.</p>
-                    <a href="https://www.roblox.com/es/games/5855555281/Blox-Nights" target="_blank" rel="noopener noreferrer"
-                        class="btn-small hover-target"><i class="fa-solid fa-play"></i> <span
-                            data-i18n="btn_play">Jugar</span></a>
-                </div>
-            </div>
-            <div class="project-card gsap-reveal">
-                <img src="https://tr.rbxcdn.com/180DAY-5d586bad8dc36c11d986308969549c7b/768/432/Image/Png/noFilter"
-                    alt="EcoBuilder" class="project-img hover-target" loading="lazy">
-                <div class="project-info">
-                    <h3 class="project-title">EcoBuilder</h3>
-                    <p class="project-desc" data-i18n="desc_eco">Juego de construcción en isla con recolección de
-                        recursos, sistema de progresión y desbloqueo de estructuras. Evento oficial de Roblox.</p>
-                    <a href="https://www.roblox.com/es/games/13683998993/EcoBuilder" target="_blank" rel="noopener noreferrer"
-                        class="btn-small hover-target"><i class="fa-solid fa-play"></i> <span
-                            data-i18n="btn_play">Jugar</span></a>
-                </div>
-            </div>
-            <div class="project-card gsap-reveal">
-                <img src="https://tr.rbxcdn.com/180DAY-da2c4d23594181cd003ee653e3b92d04/768/432/Image/Png/noFilter"
-                    alt="Obby Dificult" class="project-img hover-target" loading="lazy">
-                <div class="project-info">
-                    <h3 class="project-title">Obby Dificult</h3>
-                    <p class="project-desc" data-i18n="desc_obby">Obby de 102 etapas con sistema de trails, rebirth y
-                        multiplicadores de monedas. Desafía tus habilidades de parkour.</p>
-                    <a href="https://www.roblox.com/es/games/14025760230/Obby-Dificult" target="_blank" rel="noopener noreferrer"
-                        class="btn-small hover-target"><i class="fa-solid fa-play"></i> <span
-                            data-i18n="btn_play">Jugar</span></a>
-                </div>
-            </div>
-            <div class="project-card gsap-reveal">
-                <img src="https://tr.rbxcdn.com/180DAY-1901c9a822f1ae9c270ea29f7558ac26/768/432/Image/Png/noFilter"
-                    alt="Save Christmas" class="project-img hover-target" loading="lazy">
-                <div class="project-info">
-                    <h3 class="project-title">Save Christmas</h3>
-                    <p class="project-desc" data-i18n="desc_xmas">Obby navideño con historia: un elfo ha secuestrado a
-                        Santa. Derrota al villano y restaura la Navidad en el Polo Norte.</p>
-                    <a href="https://www.roblox.com/es/games/15683794655/Save-Christmas" target="_blank" rel="noopener noreferrer"
-                        class="btn-small hover-target"><i class="fa-solid fa-play"></i> <span
-                            data-i18n="btn_play">Jugar</span></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- UI Design Gallery -->
-    <section id="ui-design">
-        <h2 class="section-title title-anim gsap-reveal" data-i18n="ui_title">UI Design</h2>
-        <div class="ui-grid">
-            <div class="ui-card gsap-reveal hover-target">
-                <img src="img/ui-1.png" alt="Roblox Game HUD Design" loading="lazy">
-                <div class="ui-card-overlay"><i class="fa-solid fa-expand"></i></div>
-            </div>
-            <div class="ui-card gsap-reveal hover-target">
-                <img src="img/ui-2.png" alt="Roblox Inventory System" loading="lazy">
-                <div class="ui-card-overlay"><i class="fa-solid fa-expand"></i></div>
-            </div>
-            <div class="ui-card gsap-reveal hover-target">
-                <img src="img/ui-3.png" alt="Roblox Shop Interface" loading="lazy">
-                <div class="ui-card-overlay"><i class="fa-solid fa-expand"></i></div>
-            </div>
-            <div class="ui-card gsap-reveal hover-target">
-                <img src="img/ui-4.png" alt="Roblox Combat Ability Bar" loading="lazy">
-                <div class="ui-card-overlay"><i class="fa-solid fa-expand"></i></div>
-            </div>
-            <div class="ui-card gsap-reveal hover-target">
-                <img src="img/ui-5.png" alt="Roblox Main Menu" loading="lazy">
-                <div class="ui-card-overlay"><i class="fa-solid fa-expand"></i></div>
-            </div>
-            <div class="ui-card gsap-reveal hover-target">
-                <img src="img/ui-6.png" alt="Roblox Settings Panel" loading="lazy">
-                <div class="ui-card-overlay"><i class="fa-solid fa-expand"></i></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Systems / Programming -->
-    <section id="systems">
-        <h2 class="section-title title-anim gsap-reveal" data-i18n="systems_title">Sistemas Core</h2>
-        <div class="videos-grid">
-            <div class="video-container gsap-reveal">
-                <div class="video-wrapper hover-target"
-                    data-video-id="15qXpzE7ZfucNghlzeXHEVBO6ZUvNWyYH">
-                    <img src="https://drive.google.com/thumbnail?id=15qXpzE7ZfucNghlzeXHEVBO6ZUvNWyYH&sz=w800"
-                        alt="System Demo 1" loading="lazy">
-                    <div class="video-overlay"><i class="fa-solid fa-play"></i></div>
-                </div>
-                <h3 class="video-title" data-i18n="sys_1">Sistema Slide</h3>
-            </div>
-            <div class="video-container gsap-reveal">
-                <div class="video-wrapper hover-target"
-                    data-video-id="1gJIaFaSHDohU0bZU_i5Wmnck7NLHmDDG">
-                    <img src="https://drive.google.com/thumbnail?id=1gJIaFaSHDohU0bZU_i5Wmnck7NLHmDDG&sz=w800"
-                        alt="System Demo 2" loading="lazy">
-                    <div class="video-overlay"><i class="fa-solid fa-play"></i></div>
-                </div>
-                <h3 class="video-title" data-i18n="sys_2">Sistema de combate</h3>
-            </div>
-            <div class="video-container gsap-reveal">
-                <div class="video-wrapper hover-target"
-                    data-video-id="13wCS6BjKqTd7RjO01qVxivB_AEnwtIPk">
-                    <img src="https://drive.google.com/thumbnail?id=13wCS6BjKqTd7RjO01qVxivB_AEnwtIPk&sz=w800"
-                        alt="System Demo 3" loading="lazy">
-                    <div class="video-overlay"><i class="fa-solid fa-play"></i></div>
-                </div>
-                <h3 class="video-title" data-i18n="sys_3">Sistema de primera persona</h3>
-            </div>
-            <div class="video-container gsap-reveal">
-                <div class="video-wrapper hover-target"
-                    data-video-id="1KCHGd2ewUzS4HBXpAjXWKrajFucTluYf">
-                    <img src="https://drive.google.com/thumbnail?id=1KCHGd2ewUzS4HBXpAjXWKrajFucTluYf&sz=w800"
-                        alt="System Demo 4" loading="lazy">
-                    <div class="video-overlay"><i class="fa-solid fa-play"></i></div>
-                </div>
-                <h3 class="video-title" data-i18n="sys_4">Sistema de cartas</h3>
-            </div>
-            <div class="video-container gsap-reveal">
-                <div class="video-wrapper hover-target"
-                    data-video-id="1dHr_O5rw0HlcczaEMaS3hMWA2xwyoGXn">
-                    <img src="https://drive.google.com/thumbnail?id=1dHr_O5rw0HlcczaEMaS3hMWA2xwyoGXn&sz=w800"
-                        alt="System Demo 5" loading="lazy">
-                    <div class="video-overlay"><i class="fa-solid fa-play"></i></div>
-                </div>
-                <h3 class="video-title" data-i18n="sys_5">Sistema spawm + recoleccion</h3>
-            </div>
-            <div class="video-container gsap-reveal">
-                <div class="video-wrapper hover-target"
-                    data-video-id="1cuy-klTMv7APvnBRoSNULD-p30dUOxiD">
-                    <img src="https://drive.google.com/thumbnail?id=1cuy-klTMv7APvnBRoSNULD-p30dUOxiD&sz=w800"
-                        alt="System Demo 6" loading="lazy">
-                    <div class="video-overlay"><i class="fa-solid fa-play"></i></div>
-                </div>
-                <h3 class="video-title" data-i18n="sys_6">Bola de fuego</h3>
-            </div>
-        </div>
-    </section>
-
-    <!-- Awards -->
-    <section id="awards">
-        <h2 class="section-title title-anim gsap-reveal" data-i18n="awards_title">Logros</h2>
-        <div class="awards-grid">
-            <div class="award-card gsap-reveal hover-target">
-                <img class="award-icon"
-                    src="https://tr.rbxcdn.com/180DAY-1f99300c9d923ca8530b31193ae74764/420/420/FaceAccessory/Png/noFilter"
-                    alt="Achievement Medal">
-                <div class="award-info">
-                    <h3 class="award-title">Achievement Medal</h3>
-                    <p class="award-desc" data-i18n="awd_medal">Medalla al logro — reconocimiento oficial por
-                        contribuciones destacadas en la plataforma Roblox.</p>
-                    <a href="https://www.roblox.com/es/catalog/6589085795/Achievement-Medal" target="_blank" rel="noopener noreferrer"
-                        class="award-link" data-i18n="awd_btn">Ver en Roblox <i
-                            class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                </div>
-            </div>
-            <div class="award-card gsap-reveal hover-target">
-                <img class="award-icon"
-                    src="https://tr.rbxcdn.com/180DAY-49994392f19ce0a5bc9aad4f1ad0fd88/420/420/WaistAccessory/Png/noFilter"
-                    alt="Performance Keychain">
-                <div class="award-info">
-                    <h3 class="award-title">Performance Keychain</h3>
-                    <p class="award-desc" data-i18n="awd_keychain">Llavero del rendimiento — premio por excelencia
-                        técnica y optimización en desarrollo de experiencias.</p>
-                    <a href="https://www.roblox.com/es/catalog/8835792701/Performance-Keychain" target="_blank" rel="noopener noreferrer"
-                        class="award-link" data-i18n="awd_btn">Ver en Roblox <i
-                            class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                </div>
-            </div>
-            <div class="award-card gsap-reveal hover-target">
-                <img class="award-icon"
-                    src="https://tr.rbxcdn.com/180DAY-11093bb660b00fed79443f919b820cf8/420/420/Hat/Png/noFilter"
-                    alt="Crown of Knowledge">
-                <div class="award-info">
-                    <h3 class="award-title">Crown of Knowledge</h3>
-                    <p class="award-desc" data-i18n="awd_crown">Corona del conocimiento — distinción por dominio técnico
-                        y expertise en el ecosistema de desarrollo Roblox.</p>
-                    <a href="https://www.roblox.com/es/catalog/4750565659/Crown-of-Knowledge" target="_blank" rel="noopener noreferrer"
-                        class="award-link" data-i18n="awd_btn">Ver en Roblox <i
-                            class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact">
-        <h2 class="section-title title-anim gsap-reveal" data-i18n="contact_title">Contacto</h2>
-        <div class="contact-container">
-            <div class="contact-info gsap-reveal">
-                <a href="https://discord.com/users/devmany" class="contact-item hover-target">
-                    <i class="fa-brands fa-discord"></i>
-                    <div><strong>Discord</strong>.devmany</div>
-                </a>
-                <a href="https://x.com/DevManyPB" target="_blank" rel="noopener noreferrer" class="contact-item hover-target">
-                    <i class="fa-brands fa-x-twitter"></i>
-                    <div><strong>Twitter / X</strong>@DevManyPB</div>
-                </a>
-                <a href="https://www.roblox.com/es/users/539504008/profile" target="_blank" rel="noopener noreferrer"
-                    class="contact-item hover-target">
-                    <i class="fa-solid fa-gamepad"></i>
-                    <div><strong>Roblox</strong>DevManyPB</div>
-                </a>
-            </div>
-            <form class="contact-form gsap-reveal" id="contact-form" action="#" method="POST" novalidate>
-                <div class="form-group hover-target">
-                    <input type="text" name="name" placeholder="Tu Nombre" data-i18n-ph="form_name" required aria-label="Tu nombre">
-                </div>
-                <div class="form-group hover-target">
-                    <input type="email" name="email" placeholder="Tu Email" data-i18n-ph="form_email" required aria-label="Tu correo electrónico">
-                </div>
-                <div class="form-group hover-target">
-                    <textarea name="message" placeholder="Tu Mensaje" data-i18n-ph="form_msg" required aria-label="Tu mensaje"></textarea>
-                </div>
-                <button type="submit" class="submit-btn hover-target" data-i18n="form_btn">Enviar Mensaje</button>
-                <div class="form-status" id="form-status"></div>
-            </form>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="footer-content">
-            <a href="#" class="nav-logo hover-target">DevMany<span>PB</span></a>
-            <p class="footer-copy">&copy; <span id="year">2024</span> DevManyPB. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- Project Modal -->
-    <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-label="Detalles del proyecto">
-        <button class="project-modal-close hover-target" id="project-modal-close" aria-label="Cerrar proyecto"><i
-                class="fa-solid fa-xmark"></i></button>
-        <div class="project-modal-content">
-            <div class="pm-image-wrapper">
-                <img id="pm-img" src="" alt="Project Image">
-            </div>
-            <div class="pm-info">
-                <h2 id="pm-title">Project Title</h2>
-                <p id="pm-desc">Project Description</p>
-                <a id="pm-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary hover-target"
-                    style="align-self: flex-start;"><i class="fa-solid fa-play"></i> <span data-i18n="btn_play">Jugar en
-                        Roblox</span></a>
-            </div>
-        </div>
+<!-- ==================== SYNCRBX ==================== -->
+<section data-s="sync" id="sync" class="sync">
+  <h2 class="t noms">SyncRbx</h2>
+  <div class="sang duo" id="demo">
+    <div class="mitad uno"><div class="cod"><small>VS Code</small><span><i>local</i> Hold = {
+  Width = <em class="a1">6</em>,
+  Height = <em class="b1">4</em>,
+}</span></div></div>
+    <div class="mitad dos"><div class="cod"><small>Roblox Studio</small><span><i>local</i> Hold = {
+  Width = <em class="a2">6</em>,
+  Height = <em class="b2">4</em>,
+}</span></div></div>
+    <svg class="linea" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <g class="h"><line class="n" x1="52.6" y1="-4" x2="47.4" y2="104"/><line class="w" x1="52.6" y1="-4" x2="47.4" y2="104"/></g>
+      <g class="v"><line class="n" x1="-3" y1="103" x2="103" y2="-3"/><line class="w" x1="-3" y1="103" x2="103" y2="-3"/></g>
+    </svg>
+  </div>
+  <div class="gs">
+    <div>
+      <p><span class="en">Save in VS Code and it shows up in Roblox Studio, and the other way round. I built it and it's open source. 1,100+ downloads on Open VSX.</span><span class="es">Guardas en VS Code y aparece en Roblox Studio, y al revés. La hice yo y es de código abierto. +1.100 descargas en Open VSX.</span></p>
+      <div class="lk">
+        <a href="https://github.com/DevManyPB/syncrbx" target="_blank" rel="noopener"><span class="en">Code on GitHub</span><span class="es">Código en GitHub</span></a>
+        <a href="https://open-vsx.org/extension/DevMany/syncrbx" target="_blank" rel="noopener">Open VSX</a>
+        <a href="https://www.npmjs.com/package/syncrbx" target="_blank" rel="noopener">npm</a>
+        <a href="https://create.roblox.com/store/asset/92888643849408" target="_blank" rel="noopener">Creator Store</a>
+      </div>
     </div>
+    <a class="bot" href="https://www.syncrbx.xyz" target="_blank" rel="noopener"><span class="en">Try SyncRbx</span><span class="es">Probar SyncRbx</span></a>
+  </div>
+</section>
 
-    <!-- Floating Code Blocks (Lua background effect) -->
-    <div class="code-blocks-canvas">
-        <div class="code-block" id="code-block-1" style="right:3%;top:22%;--rot:-5deg;">
-            <div class="code-block-inner">
-                <div class="code-block-header">
-                    <span class="code-dot red"></span>
-                    <span class="code-dot yellow"></span>
-                    <span class="code-dot green"></span>
-                    <span class="code-filename">init.lua</span>
-                </div>
-                <div class="code-block-body">
-                    <code id="code-content-1"></code><span class="code-cursor" id="code-cursor-1">|</span>
-                </div>
-            </div>
-        </div>
-        <div class="code-block" id="code-block-2" style="left:2%;bottom:15%;--rot:4deg;">
-            <div class="code-block-inner">
-                <div class="code-block-header">
-                    <span class="code-dot red"></span>
-                    <span class="code-dot yellow"></span>
-                    <span class="code-dot green"></span>
-                    <span class="code-filename">combat.lua</span>
-                </div>
-                <div class="code-block-body">
-                    <code id="code-content-2"></code><span class="code-cursor" id="code-cursor-2">|</span>
-                </div>
-            </div>
-        </div>
-        <div class="code-block" id="code-block-3" style="right:4%;bottom:30%;--rot:-8deg;">
-            <div class="code-block-inner">
-                <div class="code-block-header">
-                    <span class="code-dot red"></span>
-                    <span class="code-dot yellow"></span>
-                    <span class="code-dot green"></span>
-                    <span class="code-filename">builder.lua</span>
-                </div>
-                <div class="code-block-body">
-                    <code id="code-content-3"></code><span class="code-cursor" id="code-cursor-3">|</span>
-                </div>
-            </div>
-        </div>
-        <div class="code-block" id="code-block-4" style="left:3%;top:40%;--rot:6deg;">
-            <div class="code-block-inner">
-                <div class="code-block-header">
-                    <span class="code-dot red"></span>
-                    <span class="code-dot yellow"></span>
-                    <span class="code-dot green"></span>
-                    <span class="code-filename">spawner.lua</span>
-                </div>
-                <div class="code-block-body">
-                    <code id="code-content-4"></code><span class="code-cursor" id="code-cursor-4">|</span>
-                </div>
-            </div>
-        </div>
+<!-- ==================== OTROS JUEGOS ==================== -->
+<section data-s="gris" id="otros">
+  <h2 class="t sec" style="margin-bottom:32px"><span class="en">More games I worked on</span><span class="es">Otros juegos en los que trabajé</span></h2>
+  <ul class="rej">
+    <li class="g"><a href="https://www.roblox.com/games/88350759056198/Excava-tu-hormiga" target="_blank" rel="noopener"><img src="img/hormiga.webp" width="1070" height="602" loading="lazy" alt=""><h3 class="t">Excava tu hormiga</h3><p><span class="en">2026. Full-stack: code and UI. 86 ants to collect.</span><span class="es">2026. Fullstack: código y UI. 86 hormigas para coleccionar.</span></p></a></li>
+    <li class="g"><a href="https://www.roblox.com/games/94068794823958/Voz-Hispana" target="_blank" rel="noopener"><img src="img/voz.webp" width="767" height="432" loading="lazy" alt=""><h3 class="t">Voz Hispana</h3><p><span class="en">Programmer: I built its drawing system. 17,000+ visits.</span><span class="es">Programador: hice su sistema de dibujos. +17.000 visitas.</span></p></a></li>
+    <li><a href="https://www.roblox.com/games/15846031887/The-Disaster" target="_blank" rel="noopener"><img src="img/disaster.webp" width="767" height="432" loading="lazy" alt=""><h3 class="t">The Disaster</h3><p><span class="en">2024. Scripter and UI designer, team of 4.</span><span class="es">2024. Scripter y diseñador de UI, equipo de 4.</span></p></a></li>
+    <li><a href="https://www.roblox.com/games/139773744140396/Detective-Jack" target="_blank" rel="noopener"><img src="img/jack.webp" width="767" height="432" loading="lazy" alt=""><h3 class="t">Detective Jack</h3><p><span class="en">2025. Scripter, team of 5.</span><span class="es">2025. Scripter, equipo de 5.</span></p></a></li>
+    <li><a href="https://www.roblox.com/games/5855555281/Blox-Nights" target="_blank" rel="noopener"><img src="img/blox.webp" width="767" height="432" loading="lazy" alt=""><h3 class="t">Blox Nights</h3><p><span class="en">2020. Horror. Additional programming.</span><span class="es">2020. Terror. Programación adicional.</span></p></a></li>
+  </ul>
+</section>
+
+<!-- ==================== CONTACTO ==================== -->
+<section class="fin" data-s="pro" id="contacto">
+  <div class="duo">
+    <div class="mitad uno"><div class="foto"><img src="img/tu-idea.webp" width="715" height="370" loading="lazy" alt="My avatar alone on an empty baseplate" data-es="Mi avatar solo en una baseplate vacía" style="object-position:50% 60%"></div><div class="pie"><b class="t"><span class="en">Your idea</span><span class="es">Tu idea</span></b></div></div>
+    <div class="mitad dos"><div class="foto"><img src="img/tu-juego.webp" width="1360" height="715" loading="lazy" alt="The same avatar on a pier in BOAT: a town, a boat, a lighthouse and the full interface" data-es="El mismo avatar en un muelle de BOAT: pueblo, barco, faro y toda la interfaz"></div><div class="pie"><b class="t"><span class="en">Your game</span><span class="es">Tu juego</span></b></div></div>
+    <svg class="linea" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <g class="h"><line class="n" x1="52.6" y1="-4" x2="47.4" y2="104"/><line class="w" x1="52.6" y1="-4" x2="47.4" y2="104"/></g>
+      <g class="v"><line class="n" x1="-3" y1="103" x2="103" y2="-3"/><line class="w" x1="-3" y1="103" x2="103" y2="-3"/></g>
+    </svg>
+    <svg class="fle" viewBox="0 0 100 84" aria-hidden="true"><path d="M6 27H49V6L94 42 49 78V57H6Z" fill="#FB0811" stroke="#10151E" stroke-width="7"/></svg>
+  </div>
+  <div class="cta">
+    <div>
+      <p><span class="en">I'm taking commissions. Message me on Discord with what you need, your deadline and your budget.</span><span class="es">Acepto encargos. Escríbeme por Discord y dime qué necesitas, para cuándo y tu presupuesto.</span></p>
+      <h2 class="t nomd">.devmany</h2>
     </div>
+    <button class="bot" id="copiar" type="button"><span class="en">Copy username</span><span class="es">Copiar usuario</span></button>
+    <p class="aviso" id="aviso" role="status"></p>
+  </div>
+  <div class="pies">
+    <div class="prem">
+      <img src="img/corona.webp" alt="" width="60" height="60" loading="lazy"><img src="img/medalla.webp" alt="" width="60" height="60" loading="lazy"><img src="img/llavero.webp" alt="" width="60" height="60" loading="lazy">
+      <p><span class="en">Awards I won in Roblox events: </span><span class="es">Premios que gané en eventos de Roblox: </span><a href="https://www.roblox.com/catalog/4750565659/Crown-of-Knowledge" target="_blank" rel="noopener">Crown of Knowledge</a>, <a href="https://www.roblox.com/catalog/6589085795/Achievement-Medal" target="_blank" rel="noopener">Achievement Medal</a> <span class="en">and</span><span class="es">y</span> <a href="https://www.roblox.com/catalog/8835792701/Performance-Keychain" target="_blank" rel="noopener">Performance Keychain</a>.</p>
+    </div>
+    <div class="lk">
+      <a href="https://x.com/DevManyPB" target="_blank" rel="noopener">X</a>
+      <a href="https://www.roblox.com/users/539504008/profile" target="_blank" rel="noopener">Roblox</a>
+      <a href="https://github.com/DevManyPB" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
 
-    <!-- Libraries -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+</main>
 
-    <!-- App Scripts -->
-    <script type="module" src="js/three-scene.js"></script>
-    <script src="js/i18n.js"></script>
-    <script src="js/app.js"></script>
+<dialog id="visor"><button type="button" aria-label="Close" data-es="Cerrar"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><small><span class="en">Click to close</span><span class="es">Toca para cerrar</span></small></button></dialog>
+
+<script src="js/main.js"></script>
 </body>
-
 </html>

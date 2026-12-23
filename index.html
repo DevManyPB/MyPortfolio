@@ -22,10 +22,9 @@
 
 <link rel="icon" href="img/icono-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="img/icono-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400..700&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/specialgothicexpandedone/v2/IurO6Zxk74-YaYk1r3HOet4g75ENmBxUmOK61tA0Iu5QmJF_.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/specialgothic/v3/1q2SY5WcG0Fg_v0fHc8BvIZ2537qdm1JEt9N3w2mJykkHloQ.woff2">
+<script src="js/main.js" defer></script>
 
 <!-- Idioma: el que elegiste la ultima vez o, si no, el del navegador. Va aqui para que no parpadee. -->
 <script>
@@ -36,36 +35,437 @@
 })(document.documentElement);
 </script>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "DevManyPB",
-  "alternateName": "DevMany",
-  "url": "https://devmanypb.github.io/MyPortfolio/",
-  "image": "https://devmanypb.github.io/MyPortfolio/img/icono-180.png",
-  "jobTitle": "Roblox game developer",
-  "description": "Roblox developer: programming, UI and animation. Author of Steal A Ragdoll, BOAT and SyncRbx.",
-  "knowsAbout": ["Roblox Studio", "Luau", "UI design", "Game development", "Animation"],
-  "knowsLanguage": ["es", "en"],
-  "sameAs": ["https://x.com/DevManyPB", "https://github.com/DevManyPB", "https://www.roblox.com/users/539504008/profile"]
+<style>
+/* Portfolio de DevManyPB. Los estilos van dentro de la pagina para que se pinte con una sola descarga. */
+
+/* ---------- colores: la pagina entera cambia de color con cada trabajo ---------- */
+:root {
+  color-scheme: light;
+  --gris: #E6E9F3; --pieza: #D2D9E7; --texto2: #4A5473; --tinta: #10151E;
+  --cesped: #B2F05B; --mar: #134FD7; --noche: #13337A; --pro: #FCE70A;
+  --fondo: var(--gris); --texto: var(--tinta); --suave: var(--texto2);
+  --bot: var(--pro); --botx: var(--tinta); --borde: var(--tinta);
+  --acento: #fff; --acentox: var(--tinta);                /* ficha y barra de progreso del menu */
+  --m: max(5vw, calc((100vw - 1728px) / 2));              /* margen lateral */
+  --tira: clamp(82px, min(6.6vw, 10vh), 124px);           /* franja con el nombre de cada juego en la portada */
+  --rebote: cubic-bezier(.3, 1.6, .5, 1);
 }
-</script>
+/* js/main.js pone data-skin en la barra y en las secciones que se ven. Sin JavaScript cada seccion lleva su color (.nojs). */
+[data-skin=gris] { --fondo: var(--gris) }
+[data-skin=ragdoll], .nojs [data-s=ragdoll] { --fondo: var(--cesped); --suave: #2C4A12; --acento: var(--cesped) }
+[data-skin=boat],    .nojs [data-s=boat]    { --fondo: var(--mar);    --texto: #fff; --suave: #CFE0FF; --acento: #2F6BFF; --acentox: #fff }
+[data-skin=noche],   .nojs [data-s=noche]   { --fondo: var(--noche);  --texto: #fff; --suave: #CFE0FF; --acento: #2F6BFF; --acentox: #fff }
+[data-skin=sync],    .nojs [data-s=sync]    { --fondo: var(--tinta);  --texto: var(--gris); --suave: #CFE0FF; --borde: #fff; --acento: #CFE0FF }
+[data-skin=pro],     .nojs [data-s=pro]     { --fondo: var(--pro);    --suave: var(--tinta); --bot: #fff; --acento: var(--pro) }
+.nojs [data-s] { background: var(--fondo); color: var(--texto) }
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --rebote: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1.004 83.8%, 1) }
+}
+
+/* ---------- fuentes: directas, sin pasar antes por la hoja de Google. Las de reserva ocupan lo mismo. ---------- */
+@font-face { font-family: 'Special Gothic'; font-weight: 400 700; font-display: swap; src: url(https://fonts.gstatic.com/s/specialgothic/v3/1q2SY5WcG0Fg_v0fHc8BvIZ2537qdm1JEt9N3w2mJykkHloQ.woff2) format('woff2') }
+@font-face { font-family: 'Special Gothic Expanded One'; font-display: swap; src: url(https://fonts.gstatic.com/s/specialgothicexpandedone/v2/IurO6Zxk74-YaYk1r3HOet4g75ENmBxUmOK61tA0Iu5QmJF_.woff2) format('woff2') }
+@font-face { font-family: 'Reserva'; src: local('Arial'); size-adjust: 93%; ascent-override: 108%; descent-override: 31.7%; line-gap-override: 0% }
+@font-face { font-family: 'Reserva ancha'; src: local('Arial Black'); size-adjust: 108%; ascent-override: 97.5%; descent-override: 28.6%; line-gap-override: 0% }
+
+/* ---------- idioma: los dos textos van juntos en el HTML y aqui se esconde el que no toca ---------- */
+:root:lang(es) .en, :root:lang(en) .es { display: none }
+
+/* ---------- base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html { background: var(--fondo); scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+body {
+  color: var(--texto); overflow-x: clip;
+  font: 400 18px/1.5 'Special Gothic', 'Reserva', system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+}
+.t { font-family: 'Special Gothic Expanded One', 'Reserva ancha', 'Arial Black', sans-serif; font-weight: 400; letter-spacing: -.03em; line-height: .95 }
+a { color: inherit; text-decoration: none }
+i { font-style: normal }
+img, video { display: block; width: 100%; height: auto }
+picture { display: contents }
+ul { list-style: none }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer }
+main { overflow-x: clip }                                 /* nada se sale de lado: si no, el movil aleja la pagina */
+section { padding: 104px var(--m); position: relative; color: var(--texto) }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 6px }
+[tabindex="-1"]:focus { outline: none }
+.saltar { position: absolute; left: 12px; top: -80px; z-index: 20; background: var(--tinta); color: #fff; padding: 12px 18px; border-radius: 10px }
+.saltar:focus { top: 12px }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+
+/* el fondo: al cambiar de trabajo, el color nuevo entra barriendo con la linea inclinada (js/main.js) */
+.piel { position: fixed; inset: -2px 0 auto; height: calc(100lvh + 4px); z-index: -1; overflow: hidden; pointer-events: none; background: var(--fondo) }
+.piel i { position: absolute; inset: 0 -24vh; background: var(--fondo); transform: skewX(-7.5deg); box-shadow: 0 0 0 5px var(--tinta), 0 0 0 14px #fff, 0 0 0 19px var(--tinta) }
+
+/* el unico boton de la web: amarillo, con borde y labio negros; se hunde al pulsar y le pasa un brillo */
+.bot {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 28px;
+  border: 3px solid var(--borde); border-radius: 14px; background: var(--bot); color: var(--botx);
+  font-weight: 650; font-size: 20px; box-shadow: 0 5px 0 var(--borde); white-space: nowrap;
+  transition: transform .1s, box-shadow .1s, background-color .3s;
+}
+.bot::after { content: ''; position: absolute; inset: -4px auto -4px -40%; width: 26%; background: #fff; opacity: .55; transform: skewX(-20deg); pointer-events: none }
+.bot:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--borde) } .bot:hover::after { left: 120%; transition: left .5s ease }
+.bot:active { transform: translateY(5px); box-shadow: 0 0 0 var(--borde) }
+.bot.s { min-height: 44px; padding: 0 18px; font-size: 16px; border-radius: 12px; box-shadow: 0 4px 0 var(--borde) }
+.bot.s:active { transform: translateY(4px); box-shadow: none }
+
+/* ---------- barra flotante ---------- */
+.barra {
+  position: sticky; top: 12px; z-index: 9; height: 68px; margin: 12px calc(var(--m) - 12px) 0; padding: 0 12px;
+  display: flex; align-items: center; gap: 14px; font-size: 16px; color: #fff; background: var(--tinta);
+  border-radius: 21px; box-shadow: 0 0 0 2px #ffffff24, 0 10px 26px -10px #10151E80;
+  transition: margin-left .5s cubic-bezier(.3, 1, .3, 1), margin-right .5s cubic-bezier(.3, 1, .3, 1); view-transition-name: barra;
+}
+.barra.baja { margin-left: max(calc(var(--m) - 12px), calc((100vw - 1090px) / 2)); margin-right: max(calc(var(--m) - 12px), calc((100vw - 1090px) / 2)) }
+.marca { display: flex; align-items: center; gap: 12px; margin-right: auto; white-space: nowrap }
+.marca img { width: 46px; height: 46px; border-radius: 13px; background: var(--cesped); transition: rotate .45s var(--rebote), scale .45s var(--rebote) }
+.marca:hover img { rotate: -9deg; scale: 1.1 }
+.marca b { display: block; font-size: 19px; letter-spacing: -.01em; line-height: 1.1 }
+.marca small { display: flex; align-items: center; gap: 7px; font-size: 14px; line-height: 1.25; color: #C6D0E6 }
+.luz { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--cesped) }
+.luz::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--cesped); animation: luz 2.2s ease-out infinite }
+.barra nav { position: relative; display: flex; gap: 2px }
+.barra nav a { position: relative; height: 44px; padding: 0 14px; display: grid; place-items: center; border-radius: 13px; color: #C6D0E6; font-weight: 500; white-space: nowrap; transition: color .2s }
+.barra nav a:hover { color: #fff } .barra nav a.puesta { color: var(--fx) }
+/* la ficha se desliza hasta la seccion que miras y coge el color del juego */
+.ficha { position: absolute; left: 0; top: 0; height: 44px; width: 90px; border-radius: 13px; background: var(--fc); opacity: 0; scale: .6; transition: translate .42s cubic-bezier(.3, 1.25, .4, 1), width .42s cubic-bezier(.3, 1.1, .4, 1), background-color .3s, opacity .2s, scale .3s }
+.ficha.si { opacity: 1; scale: 1 }
+.idiomas { display: flex; padding: 4px; border-radius: 13px; background: #ffffff1c }
+.idiomas button { min-width: 38px; height: 36px; border-radius: 10px; font-size: 14px; font-weight: 650; color: #C6D0E6; transition: background-color .25s, color .25s }
+.idiomas button:hover { color: #fff } :root:lang(en) .idiomas [data-l=en], :root:lang(es) .idiomas [data-l=es] { background: #fff; color: var(--tinta) }
+.barra .bot { border-color: transparent; background: var(--pro); --borde: #A99A00 } .barra[data-skin=pro] .bot { background: #fff; --borde: #9AA3B8 }
+.abre { display: none; width: 46px; height: 46px; border-radius: 13px; background: #ffffff1c; place-items: center }
+.abre span { display: grid; gap: 4px } .abre i { width: 21px; height: 3px; border-radius: 2px; background: #fff; transform-origin: 0 50%; transition: transform .25s } .abre i:last-child { transform: scaleX(.62) } .abre:hover i:last-child { transform: none }
+.xp { position: absolute; left: 20px; right: 20px; bottom: 4px; height: 3px; border-radius: 2px; overflow: hidden; background: #ffffff1f }
+.xp i { display: block; height: 100%; border-radius: 2px; background: var(--acento); transform: scaleX(var(--xp, 0)); transform-origin: 0 50%; transition: background-color .3s }
+
+/* el menu de movil y tableta: cada fila lleva el color de su seccion */
+#menu { width: 100vw; max-width: none; height: 100dvh; max-height: none; background: var(--tinta); color: #fff; overflow: hidden }
+#menu[open] { display: flex; flex-direction: column }
+.mt { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px }
+.mt .cierra { width: 48px; height: 48px; border-radius: 13px; background: #ffffff1c; font-size: 20px; line-height: 1 }
+#menu > a {
+  position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 14px 20px 4px; overflow: hidden; margin-top: -14px;
+  background: var(--c); color: var(--ct, var(--tinta)); font-size: min(10.4vw, 7.4dvh, 64px); clip-path: polygon(0 14px, 100% 0, 100% 100%, 0 100%); animation: fila .42s cubic-bezier(.2, .9, .25, 1) calc(var(--i) * 45ms) backwards;
+}
+#menu > a small { font: 500 16px/1.3 'Special Gothic', 'Reserva', sans-serif; letter-spacing: 0; margin-top: 6px }
+#menu > a img { position: absolute; right: 14px; bottom: -8%; width: auto; height: 104% }
+.fijo { overflow: hidden }
+
+/* ---------- portada ---------- */
+.portada { overflow: hidden }
+.lema { padding: 26px var(--m) 28px }
+h1 { font-size: clamp(32px, min(5.5vw, 8.7vh), 98px); text-wrap: balance; line-height: 1.02 }
+h1 .w { display: inline-block }
+.tecla { background: var(--pro); color: var(--tinta); border: .045em solid var(--tinta); border-radius: .2em; padding: 0 .16em .03em; line-height: .86; box-shadow: 0 .075em 0 var(--tinta); margin: 0 .02em }
+.tecla:hover { translate: 0 .045em; box-shadow: 0 .03em 0 var(--tinta) }
+/* el codigo se teclea: una tapa del color del fondo, con el cursor en el borde, se aparta a saltos */
+.cod1 { position: relative; clip-path: inset(-.3em 0 -.3em -.03em) } .cod1::after { content: ''; position: absolute; inset: -.04em -.03em -.24em; background: linear-gradient(var(--tinta), var(--tinta)) 0 .1em / .08em .86em no-repeat var(--fondo); transform: translateX(104%) } h1 .w { position: relative; z-index: 1 } h1 .cod1 { z-index: 0 }
+.duo { position: relative; height: calc(29.4vw + var(--tira)); overflow: hidden }
+.mitad { position: absolute; inset: 0; display: block }
+.uno { clip-path: polygon(0 0, calc(52.4% + var(--e) * 1%) 0, calc(47.6% + var(--e) * 1%) 100%, 0 100%) }
+.dos { clip-path: polygon(calc(52.4% + var(--e) * 1%) 0, 100% 0, 100% 100%, calc(47.6% + var(--e) * 1%) 100%) }
+.mitad .foto { position: absolute; top: 0; width: 52.3vw; height: 29.42vw; overflow: hidden; background: var(--pieza) 50%/cover }
+.uno .foto { left: 0 } .dos .foto { right: 0 }
+.mitad .foto img { width: 100%; height: 100%; object-fit: cover }
+.pie { position: absolute; bottom: 0; height: var(--tira); width: 52.4%; display: flex; align-items: center; justify-content: space-between; gap: 20px }
+.uno .pie { left: 0; padding: 0 7.4% 0 var(--m) } .dos .pie { right: 0; padding: 0 var(--m) 0 calc(4.8% + 34px) }
+.pie b { font-size: clamp(24px, 3.3vw, 62px); white-space: nowrap }
+.pie small { font-size: clamp(15px, 1.22vw, 21px); line-height: 1.3; text-align: right; white-space: nowrap }
+a.mitad:hover .pie b { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .12em }
+.verde { background: var(--cesped); color: var(--tinta) } .azul { background: var(--mar); color: #fff }
+/* la linea inclinada de sus miniaturas NOOB | PRO: solo sale entre dos cosas que se comparan */
+.linea { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible }
+.linea line { vector-effect: non-scaling-stroke }
+.linea .n { stroke: var(--tinta); stroke-width: 20 } .linea .w { stroke: #fff; stroke-width: 9 } .linea .v { display: none }
+/* al pasar el raton, el juego que miras empuja la linea y le quita sitio al otro */
+@property --e { syntax: '<number>'; inherits: true; initial-value: 0 }
+.portada .duo { transition: --e .5s cubic-bezier(.3, 1.4, .5, 1) } .portada .linea { translate: calc(var(--e) * 1%) 0 }
+@media (hover: hover) and (min-width: 701px) {
+
+  .portada .foto { transition: scale .5s cubic-bezier(.3, 1.2, .5, 1); transform-origin: 0 25% } .portada .dos .foto { transform-origin: 100% 25% } .portada .mitad:hover .foto { scale: 1.09 }
+}
+/* las miniaturas viven: dinero, rayos y salpicaduras (los pone js/main.js) */
+.vida { --u: 1vw; position: absolute; inset: 0; pointer-events: none; animation: aparece .4s .9s backwards } @keyframes aparece { from { opacity: 0 } }
+.mas { position: absolute; font-size: clamp(14px, 1.75vw, 32px); color: #52F03F; -webkit-text-stroke: .3em var(--tinta); paint-order: stroke fill; letter-spacing: 0; opacity: 0; animation: dinero 2.4s ease-out infinite }
+.rayo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; fill: none; stroke-linejoin: round; animation: rayo 1.7s steps(1) infinite } .rayo path { stroke: #FF7BF3; stroke-width: 26; opacity: .55 } .rayo path + path { stroke: #fff; stroke-width: 9; opacity: 1 }
+.gota { position: absolute; width: .95vw; min-width: 7px; aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: inset -.12vw -.16vw 0 .1vw #8FDDFF; opacity: 0; animation: gota 1.9s linear infinite }
+
+/* ---------- quien soy ---------- */
+.yo { padding-top: 72px; padding-bottom: 78px }
+.yo .av { position: absolute; z-index: 1; width: auto; height: 23vw; max-height: 440px; right: calc(var(--m) + 2.7vw); bottom: -117px; transform-origin: 50% 100%; cursor: pointer }
+.frase { font-size: clamp(24px, 2.75vw, 46px); line-height: 1.42; max-width: 25em; letter-spacing: -.01em; text-wrap: pretty }
+.k { display: inline-block; line-height: 1.22; border: 3px solid var(--borde); padding: 0 .28em .05em; border-radius: .28em; white-space: nowrap; transition: rotate .4s var(--rebote), scale .4s var(--rebote) }
+.k:hover { rotate: -2.5deg; scale: 1.06 }
+.k1 { background: var(--cesped); color: var(--tinta) } .k2 { background: var(--mar); color: #fff } .k3 { background: var(--tinta); color: var(--gris) }
+[data-skin=ragdoll] .k1 { background: #fff }
+.sub1 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em }
+
+/* ---------- Steal A Ragdoll ---------- */
+#ragdoll { scroll-margin-top: calc(23vw - 96px) }
+.nomr { font-size: min(10.4vw, 200px) }
+.pal { display: inline-block; white-space: nowrap } .letra { display: inline-block; transform-origin: 50% 88% }
+.sang { margin-left: calc(-1 * var(--m)); margin-right: calc(-1 * var(--m)) }
+/* la persecucion: corren todo el rato y avanzan al bajar; --p va de 0 a 1 (js/main.js) */
+.caza { --p: .5; position: relative; height: clamp(160px, 24vw, 460px); margin-top: 26px; overflow: hidden }
+.caza img { position: absolute; bottom: 0; width: auto; left: var(--x); height: var(--h); transform-origin: 50% 100%; translate: calc((.5 - var(--p)) * var(--v) * 1vw) 0; animation: corre var(--f) ease-in-out infinite alternate }
+.polvo { position: absolute; bottom: -8px; left: var(--x); width: 3.4vw; aspect-ratio: 1; border-radius: 50%; background: #fff; opacity: 0; translate: calc((.5 - var(--p)) * var(--v) * 1vw + var(--dx)) 0; animation: polvo .9s ease-out infinite }
+/* video corto, sin sonido y en bucle; debajo va su foto, que se ve mientras baja */
+.clip { position: relative; background: var(--tinta); overflow: hidden }
+.clip img { object-fit: cover } .clip video, .med2 video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0 } video.ya { opacity: 1 !important }
+.ancho img { aspect-ratio: 1904/800 }
+.pausa { position: absolute; right: 14px; bottom: 14px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: var(--tinta); color: #fff; border: 2px solid #fff; transition: scale .3s var(--rebote) } .pausa:hover { scale: 1.1 }
+.pausa svg { width: 20px; height: 20px; fill: currentColor } .pausa .ver { display: none }
+.fijos .pausa .ver { display: block } .fijos .pausa .parar { display: none }
+.nojs :is(.pausa, .abre, .idiomas, #copiar) { display: none }
+.tres { display: grid; grid-template-columns: 5fr 5fr auto; gap: 48px; margin-top: 52px; align-items: start }
+.tres p { font-size: 20px; line-height: 1.42; margin-bottom: 22px }
+dl { display: grid; grid-template-columns: 6.4em 1fr; gap: 9px 16px; line-height: 1.35 }
+dt { color: var(--suave) }
+h3.par { font-size: 22px; margin-bottom: 14px }
+.vuelo { width: 100vw; margin: 64px calc(-1 * var(--m)) -104px; overflow: hidden } .vuelo img { aspect-ratio: 1904/800; object-fit: cover; transform-origin: 50% 34% }
+.h { padding-left: 1.1em; line-height: 1.4; list-style: disc } .h li { margin-bottom: 9px }
+
+/* ---------- BOAT: las letras flotan y el pez salta del agua ---------- */
+.cart { position: relative; font-size: min(28.7vw, 551px); height: .8em; margin-top: .27em }
+.nomb { font-size: 1em; line-height: .72; margin-left: -.02em; white-space: nowrap }
+.agua { position: absolute; inset: -.6em 0 .05em 0; overflow: hidden; pointer-events: none }
+.pez { position: absolute; width: .8em; right: .86em; bottom: -.035em; transform-origin: 50% 100% }
+.olas { position: absolute; left: calc(-1 * var(--m)); width: 100vw; bottom: -.055em; height: .17em; overflow: hidden; pointer-events: none }
+.olas svg { position: absolute; left: 0; bottom: 0; width: 300%; height: 100%; animation: olas 16s linear infinite } .olas svg path { fill: #3C78F5; fill: color-mix(in srgb, var(--fondo) 74%, #fff); transition: fill .3s }
+.olas svg + svg { height: 72%; animation-duration: 10s } .olas svg + svg path { fill: var(--fondo); stroke: #CFE0FF; stroke: color-mix(in srgb, var(--fondo) 25%, #fff); stroke-width: 5; vector-effect: non-scaling-stroke }
+.cifras { display: grid; grid-template-columns: auto auto auto 1fr auto; gap: 0 64px; align-items: end; margin-top: 52px }
+.cifras div b { display: block; font-size: clamp(52px, 6.4vw, 122px); line-height: .85 } .cifras div > span { font-size: 20px }
+.cifras b.rueda { display: flex; height: .85em; overflow: hidden; width: max-content; padding-right: .04em } .rueda > i { text-align: center }
+.cifras p { font-size: 20px; line-height: 1.42; max-width: 25em }
+/* el mismo barco de dia y de noche: la linea inclinada va justo encima del corte del video */
+.partido { margin-top: 64px; margin-bottom: -104px } .partido img { aspect-ratio: 1280/672 }
+.partido .pausa { bottom: calc(12% + 14px) }
+.pano { padding: 0; overflow: hidden } .pano img { aspect-ratio: 16/9; object-fit: cover }
+.cora { position: absolute; width: 4.6vw; min-width: 34px; opacity: 0; animation: cora 5.4s ease-in infinite }
+
+/* ---------- UI ---------- */
+.sec { font-size: clamp(34px, 5vw, 84px); margin-bottom: 18px; line-height: 1.02 }
+.sub { font-size: 20px; color: var(--suave); max-width: 36em; margin-bottom: 44px }
+.fila { display: flex; gap: 24px; margin-bottom: 48px } .fila:last-child { margin-bottom: 0 }
+.fila figure { flex: 1; min-width: 0 } .fila .med:not(.entera) img { aspect-ratio: 1.6; object-fit: cover }
+/* la captura se inclina hacia el raton: --rx, --ry y el brillo (--bx, --by) los pone js/main.js */
+.med { position: relative; display: block; width: 100%; cursor: zoom-in; background: var(--pieza); transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--es, 1)); transition: transform .35s cubic-bezier(.2, .8, .3, 1), box-shadow .35s }
+.med::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(circle at var(--bx, 50%) var(--by, 50%), #ffffff59, #fff0 46%) }
+.med.toca { transition-duration: .12s; z-index: 2; box-shadow: 0 0 0 3px var(--tinta), 0 9px 0 3px var(--tinta) } .med.toca::after { opacity: 1 }
+figcaption { padding-top: 14px; font-size: 17px; line-height: 1.35 } figcaption b { font-weight: 650; display: block } figcaption > span { color: var(--suave) }
+dialog { margin: auto; border: 0; background: none; max-width: 96vw; max-height: 94vh; overflow: auto }
+dialog::backdrop { background: #10151Ee6 }
+#visor img { width: auto; max-width: 96vw; max-height: 88vh; margin: auto }
+#visor button { display: block; width: 100%; cursor: zoom-out }
+#visor small { display: block; color: #fff; font-size: 16px; padding: 10px; text-align: center }
+
+/* ---------- rejillas: sistemas y otros juegos ---------- */
+.rej { display: grid; grid-template-columns: repeat(6, 1fr); gap: 40px 24px } .rej > li { grid-column: span 2 } .rej > .g { grid-column: span 3 }
+.rej img { aspect-ratio: 16/9; object-fit: cover; background: var(--pieza) }
+.med2 { position: relative; overflow: hidden; transition: transform .35s cubic-bezier(.3, 1.5, .5, 1), box-shadow .25s }
+#otros picture { display: block; position: relative; overflow: hidden; transition: transform .35s cubic-bezier(.3, 1.5, .5, 1), box-shadow .25s }
+.rej h3 { font-size: 22px; letter-spacing: -.01em; margin: 14px 0 5px } .rej .g h3 { font-size: 28px } .rej p { color: var(--suave); font-size: 17px; line-height: 1.35 }
+.rej a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px }
+@media (hover: hover) { .rej li:hover :is(.med2, picture) { transform: translateY(-8px) rotate(-.7deg); box-shadow: 0 0 0 3px var(--tinta), 0 9px 0 3px var(--tinta) } }
+
+/* ---------- SyncRbx ---------- */
+.sync { overflow-x: clip }
+.noms { font-size: min(18vw, 346px); line-height: .86; margin-left: -.03em; white-space: nowrap }
+.sync .duo { height: clamp(300px, 25vw, 480px); margin-top: 52px } .sync .uno { background: #182031 } .sync .dos { background: #28344D }
+.cod { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; font: clamp(17px, 2.15vw, 40px)/1.5 ui-monospace, Consolas, Menlo, monospace; white-space: pre; color: #fff }
+.cod small { font: 600 clamp(15px, 1.3vw, 22px) 'Special Gothic', 'Reserva', sans-serif; color: #CFE0FF; margin-bottom: .7em }
+.uno .cod { left: var(--m) } .dos .cod { left: calc(52.4% + 40px) }
+.cod em { display: inline-block; font-style: normal; transition: background-color .25s, color .25s } .cod em.on { background: var(--cesped); color: var(--tinta); outline: .1em solid var(--cesped) }
+.cod i { color: #CFE0FF }
+.paq { position: absolute; left: 0; top: 0; width: 1.1em; height: 1.1em; font-size: clamp(14px, 1.5vw, 28px); border-radius: .28em; background: var(--cesped); box-shadow: 0 0 0 .16em var(--tinta), 0 0 0 .3em var(--cesped) }
+.gs { display: grid; grid-template-columns: 1fr auto; gap: 56px; margin-top: 40px; align-items: start } .gs p { font-size: 22px; line-height: 1.4; max-width: 30em }
+.lk { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 20px }
+.lk a, .prem a { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px }
+.lk a { padding: 8px 0 } .lk a:hover, .prem a:hover { text-decoration-thickness: 4px }
+
+/* ---------- contacto ---------- */
+.fin { padding: 0; overflow-x: clip }
+.fin .pie { color: var(--tinta) } .fin .uno .pie { background: var(--gris) } .fin .dos .pie { background: var(--pro) }
+.fle { position: absolute; left: 50.15%; top: 39%; width: clamp(96px, 10vw, 180px); transform: translate(-50%, -50%) rotate(var(--gi, 0deg)) }
+.cta { position: relative; padding: 64px var(--m) 0; display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: end }
+.nomd { font-size: min(12.6vw, 242px); line-height: .8; padding-bottom: .12em; user-select: all; width: max-content; transform-origin: 30% 80% } .cta p { font-size: 22px; line-height: 1.4; margin-bottom: 14px }
+.papel { position: absolute; width: 16px; height: 22px; border-radius: 3px; border: 2px solid var(--tinta); pointer-events: none; z-index: 3 }
+.pies { padding: 52px var(--m) 44px; display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; justify-content: space-between }
+.prem { display: flex; gap: 14px; align-items: center; max-width: 46em; font-size: 17px; line-height: 1.5 } .prem img { width: 60px; height: 60px; object-fit: contain; transition: transform .7s cubic-bezier(.3, 1.3, .5, 1) } .prem:hover img { transform: rotateY(360deg) }
+.pies .lk { margin: 0 }
+
+/* ---------- animaciones ----------
+   Solo mueven transform, opacity, scale o clip-path: no obligan a recolocar la pagina.
+   .vivo = la seccion se ve. Lo que gira en bucle se para fuera de pantalla y con el boton de pausa. */
+.anima [data-s]:not(.vivo) :is(.mas, .rayo, .gota, .letra, .tecla, .cora, .fle), .anima [data-s]:not(.vivo) .cod1::after, .anima .caza:not(.vivo) :is(img, .polvo), .anima .cart:not(.vivo) :is(.letra, .pez, .salpica, .olas svg) { animation: none !important }
+.anima [data-s]:not(.vivo) .vuelo img, .anima .pano:not(.vivo) > picture > img, .barra.baja .luz::after { animation: none }
+.quieto :is(.mas, .rayo, .gota, .polvo, .caza img, .letra, .pez, .salpica, .olas svg, .cora, .fle, .tecla), .quieto .cod1::after, .quieto .luz::after { animation: none !important }
+
+/* 1. la portada: las dos mitades chocan y el golpe levanta las palabras */
+.js .portada .uno { animation: choca-i .42s cubic-bezier(.5, 0, .95, .5) backwards } .js .portada .dos { animation: choca-d .42s cubic-bezier(.5, 0, .95, .5) backwards }
+.js .portada .linea { transform-origin: 50% 0; animation: tajo .12s .4s ease-out backwards }
+.portada .duo::after { content: ''; position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none } .js .portada .duo::after { animation: fogonazo .32s .42s ease-out }
+.js .portada .duo { animation: golpe .45s .42s linear }
+.js h1 .w { animation: salta .6s calc(.42s + var(--d, 0) * 32ms) ease-out }
+.js h1 .w:nth-child(3n) { --g: -4deg } .js h1 .w:nth-child(3n+1) { --g: 3deg }
+.js h1 .w:is(:nth-child(4), :nth-child(5)) { --d: 0 } .js h1 .w:is(:nth-child(3), :nth-child(6)) { --d: 1 } .js h1 .w:is(:nth-child(2), :nth-child(7)) { --d: 2 } .js h1 .w:is(:nth-child(1), :nth-child(8)) { --d: 3 }
+.js .portada .pie b, .js .portada .pie small { animation: salta .6s .46s ease-out; --g: 2deg }
+.js .barra { animation: barra .55s cubic-bezier(.2, 1.2, .4, 1) backwards }
+/* el avatar espera escondido a que js/main.js lo deje caer; si ese archivo no llega, sale solo a los 3 s */
+.js .yo .av { animation: espera 3s } @keyframes espera { from, to { visibility: hidden } }
+@keyframes choca-i { from { transform: translateX(-22%) } }
+@keyframes choca-d { from { transform: translateX(22%) } }
+@keyframes tajo { from { transform: scaleY(0) } }
+@keyframes fogonazo { from { opacity: .8 } }
+@keyframes golpe { 0%, 100% { transform: none } 14% { transform: translate(-9px, 6px) } 30% { transform: translate(8px, -5px) } 48% { transform: translate(-5px, 3px) } 68% { transform: translate(3px, -2px) } 85% { transform: translate(-1px, 1px) } }
+@keyframes salta { 0%, 100% { transform: none } 30% { transform: translateY(-.26em) rotate(var(--g, 2deg)) } 62% { transform: scaleY(.9) } 80% { transform: translateY(-.05em) } }
+@keyframes barra { from { transform: translateY(-140%) } }
+/* cada 7 s: el codigo se teclea, UI se pulsa y animacion hace la ola */
+.js .cod1::after { animation: teclea 7s 1.6s infinite }
+.js h1 .tecla { animation: pulsa 7s .42s infinite }   /* salto y pulsacion van en una sola: dos a la vez no las lleva la grafica */
+.js .onda .letra { animation: ola 7s calc(2.9s + var(--i) * 48ms) infinite }
+@keyframes teclea { 0% { transform: none; animation-timing-function: steps(7) } 10%, 100% { transform: translateX(104%) } }
+@keyframes pulsa { 0%, 8.6%, 26%, 32%, 100% { transform: none } 2.6% { transform: translateY(-.26em) rotate(3deg) } 5.3% { transform: scaleY(.9) } 28%, 29.2% { transform: translateY(.05em) scale(1.03, .86) } 30.6% { transform: translateY(-.03em) scale(.98, 1.05) } }
+@keyframes ola { 0%, 7%, 100% { transform: none } 2.6% { transform: translateY(-.2em) rotate(-5deg) } 5% { transform: translateY(.03em) scaleY(.94) } }
+@keyframes luz { 70%, 100% { transform: scale(2.7); opacity: 0 } }
+@keyframes dinero { 0% { opacity: 0; transform: translateY(.5em) scale(.4) } 9% { opacity: 1; transform: scale(1.22) } 16% { transform: none } 62% { opacity: 1 } 100% { opacity: 0; transform: translateY(-2.6em) } }
+@keyframes rayo { 0%, 9%, 14%, 52%, 57%, 100% { opacity: 0 } 4%, 11%, 54% { opacity: 1 } }
+@keyframes gota { 0% { opacity: 0; transform: scale(.5) } 6% { opacity: 1 } 25% { transform: translate(calc(var(--dx) * .35), calc(var(--dy) * .75)) } 45% { transform: translate(calc(var(--dx) * .62), var(--dy)) } 68% { transform: translate(calc(var(--dx) * .84), calc(var(--dy) * .66)); opacity: 1 } 90%, 100% { transform: translate(var(--dx), 0) scale(.6); opacity: 0 } }
+@keyframes fila { from { transform: translateX(104%) } }
+
+/* 2. correr, flotar y saltar */
+@keyframes corre { from { transform: rotate(-2.6deg) } 50% { transform: translateY(-5.5%) } to { transform: rotate(2.6deg) } }
+@keyframes polvo { 0% { opacity: .85; transform: scale(.25) } 100% { opacity: 0; transform: translate(4.5vw, -90%) scale(1) } }
+.js .nomb .letra { animation: flota 2.9s ease-in-out calc(var(--i) * -1.1s) infinite alternate }
+@keyframes flota { from { transform: translateY(-.022em) rotate(-1.3deg) } to { transform: translateY(.022em) rotate(1.3deg) } }
+@keyframes olas { to { transform: translateX(-33.3333%) } }
+.anima .cart:not(.visto) .pez { transform: translate(38%, 112%) rotate(26deg) } .anima .visto .pez { animation: salto 8s linear infinite }
+.salpica { position: absolute; bottom: 0; width: .045em; aspect-ratio: 1; border-radius: 50%; background: #fff; opacity: 0 } .anima .visto .salpica { animation: salpica 8s linear infinite }
+@keyframes salpica { 0%, 86% { opacity: 0; transform: none } 1%, 88% { opacity: 1 } 4%, 91% { transform: translate(calc(var(--dx) * .55), var(--dy)); animation-timing-function: ease-in } 9%, 96% { opacity: 1; transform: translate(var(--dx), 60%) } 10%, 97%, 100% { opacity: 0; transform: translate(var(--dx), 60%) } }
+@keyframes salto { 0% { transform: translate(38%, 112%) rotate(26deg); animation-timing-function: cubic-bezier(.15, .7, .4, 1) } 7% { transform: translate(-3%, -9%) rotate(-9deg); animation-timing-function: ease-in-out } 11% { transform: rotate(4deg) } 14% { transform: rotate(-2deg) } 17% { transform: none } 40% { transform: translateY(1.5%) rotate(-2.5deg) } 64% { transform: translateY(-1%) rotate(2deg) } 84% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .5) } 91%, 100% { transform: translateY(112%) rotate(-8deg) } }
+@keyframes cora { 0% { opacity: 0; transform: scale(.2) } 9% { opacity: 1; transform: translateY(-2vw) scale(1.15) } 15% { transform: translateY(-3vw) scale(1) } 55% { opacity: 1; transform: translate(var(--dx), -13vw) rotate(9deg) } 100% { opacity: 0; transform: translate(0, -25vw) rotate(-7deg) scale(.9) } }
+
+/* 3. al llegar a cada foto, una cortina del color del fondo se aparta con la inclinacion de la linea y la foto se asienta.
+   Es una pieza que se mueve, no un recorte: la lleva la grafica y no frena al bajar */
+.anima .rv:not(.v) { opacity: 0 } .anima .rv:not(.sec) { overflow: hidden }
+.anima .rv.v:not(.sec)::before { content: ''; position: absolute; z-index: 1; inset: -2px -8%; background: var(--fondo); transform: translateX(104%) skewX(-7.5deg); animation: cortina .5s cubic-bezier(.3, .7, .2, 1) calc(var(--i, 0) * 60ms) backwards }
+@keyframes cortina { from { transform: skewX(-7.5deg) } }
+.anima .rv.v :is(img, video) { animation: asienta .75s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * 60ms) backwards }
+@keyframes asienta { from { transform: scale(1.13) } }
+.anima .sec.v { animation: entra .5s cubic-bezier(.2, .9, .25, 1) backwards }
+@keyframes entra { from { opacity: 0; transform: translateX(-38px) skewX(-7.5deg) } }
+.anima .k.v { animation: late .55s calc(.1s + var(--i) * 120ms) ease-out }
+@keyframes late { 35% { transform: translateY(-.2em) rotate(-3deg) scale(1.1) } 68% { transform: scale(.96) } }
+.anima .fin .dos.rj:not(.v) { visibility: hidden } .anima .fin .dos.rj.v { animation: nace .6s .1s cubic-bezier(.6, 0, .2, 1) backwards }
+@keyframes nace { from { clip-path: polygon(52.4% 0, 52.4% 0, 47.6% 100%, 47.6% 100%) } to { clip-path: polygon(52.4% 0, 104.8% 0, 100% 100%, 47.6% 100%) } }
+.js .fle { animation: empuja 1.5s ease-in-out infinite }
+@keyframes empuja { 0%, 60%, 100% { transform: translate(-50%, -50%) rotate(var(--gi, 0deg)) } 22% { transform: translate(-50%, -50%) rotate(var(--gi, 0deg)) translateX(10%) } 40% { transform: translate(-50%, -50%) rotate(var(--gi, 0deg)) translateX(-3%) } }
+
+/* 4. el mapa se acerca y el gato se desplaza con el scroll, sin gastar JavaScript */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .xp i { animation: xp linear both; animation-timeline: scroll(root) }
+    .vuelo img { animation: vuela linear both; animation-timeline: view() } .pano > picture > img { animation: pasea linear both; animation-timeline: view() }
+  }
+}
+@keyframes xp { from { transform: scaleX(0) } to { transform: none } }
+@keyframes vuela { from { transform: scale(1) } to { transform: scale(1.3) } }
+@keyframes pasea { from { transform: scale(1.12) translateY(-4%) } to { transform: scale(1.12) translateY(4%) } }
+
+/* 5. saltar con el menu: el destino entra detras de la linea inclinada */
+.tajo { position: fixed; z-index: 30; inset: -2vh auto -2vh 0; width: 19px; background: linear-gradient(90deg, var(--tinta) 5px, #fff 5px 14px, var(--tinta) 14px); display: none } [data-vt] .tajo { display: block }
+[data-vt]::view-transition-old(root), [data-vt]::view-transition-new(root) { animation: none; mix-blend-mode: normal } [data-vc] .barra { view-transition-name: none }
+::view-transition-group(captura) { animation-duration: .38s; animation-timing-function: cubic-bezier(.2, .9, .25, 1) }
+
+/* ---------- portatil bajo ---------- */
+@media (min-width: 1101px) and (max-height: 760px) { .lema { padding: 16px var(--m) 20px } h1 { font-size: min(3.4vw, 65px); white-space: nowrap } .barra { height: 60px } .marca img { width: 42px; height: 42px } }
+@media (min-width: 1101px) and (max-width: 1260px) { .barra nav a { padding: 0 10px } .barra { gap: 9px } .marca small { display: none } }
+
+/* ---------- tableta: el menu pasa al boton ---------- */
+@media (max-width: 1100px) { .barra nav { display: none } .abre { display: grid } .barra.baja { margin-left: calc(var(--m) - 12px); margin-right: calc(var(--m) - 12px) } }
+@media (max-width: 1024px) and (min-width: 701px) {
+  .pie b { font-size: clamp(22px, 3vw, 34px) } .pie small { font-size: 14px }
+  .tres { grid-template-columns: 1fr 1fr } .rej > li { grid-column: span 3 } .rej > li:last-child:nth-child(odd) { grid-column: span 6 }
+  .cifras { grid-template-columns: auto auto auto; justify-content: start; gap: 28px 64px } .cifras p, .cifras .bot { grid-column: 1/-1; justify-self: start }
+  .gs, .cta { grid-template-columns: 1fr } .gs .bot, .cta .bot { justify-self: start }
+}
+
+/* ---------- movil ---------- */
+@media (max-width: 700px) {
+  :root { --m: 20px; --n: 5.6vw } html { scroll-padding-top: 76px }
+  .barra, .barra.baja { top: 8px; height: 58px; margin: 8px 8px 0; padding: 0 7px; gap: 8px; border-radius: 18px } .barra .idiomas { display: none }
+  .marca { gap: 9px } .marca img { width: 44px; height: 44px } .marca b { font-size: 16px } .marca small { font-size: 13px; gap: 6px } .abre { width: 44px; height: 44px } .xp { left: 16px; right: 16px; bottom: 3px; height: 2px }
+  .barra .bot.s { padding: 0 13px; box-shadow: 0 3px 0 var(--borde); min-height: 42px }
+  section { padding: 64px var(--m) } .lema { padding: 18px var(--m) 18px } h1 { font-size: clamp(28px, 8.6vw, 36px); line-height: 1.06 }
+  /* los dos juegos, uno encima de otro */
+  .duo { height: auto; overflow: visible } .mitad { position: relative; inset: auto } .uno, .dos { clip-path: none }
+  .mitad .foto { position: relative; width: 100%; height: auto; aspect-ratio: 16/9 }
+  .pie { position: relative; width: auto; height: auto; padding: 11px var(--m) !important } .uno .pie { padding-bottom: calc(16px + var(--n)) !important }
+  .pie b { font-size: min(25px, 6.4vw) } .pie small { font-size: 15px; line-height: 1.22 }
+  .dos { margin-top: calc(-1 * var(--n)); clip-path: polygon(0 var(--n), 100% 0, 100% 100%, 0 100%) }
+  .linea { inset: auto; left: 0; width: 100%; height: var(--n) } .linea .h { display: none } .linea .v { display: inline } .linea .n { stroke-width: 13 } .linea .w { stroke-width: 6 }
+  .portada .linea { top: calc(56.25vw + 57.5px) }
+  @keyframes tajo { from { transform: scaleX(0) } } .js .portada .linea { transform-origin: 0 50% }
+  @keyframes nace { from { clip-path: polygon(0 var(--n), 100% 0, 100% 0, 0 var(--n)) } to { clip-path: polygon(0 var(--n), 100% 0, 100% 100%, 0 100%) } }
+  .vida { --u: 1.9vw } .mas { font-size: 4.2vw } .gota { width: 2vw }
+  .yo { padding-top: 48px; padding-bottom: 104px } .frase { line-height: 1.6 } .k { border-width: 2px; line-height: 1.3 } .yo .av { height: 142px; right: auto; left: 75vw; bottom: -73px }
+  #ragdoll { scroll-margin-top: 72px }
+  .nomr { font-size: 21.4vw } .caza { height: 46vw; margin-top: 18px } .caza img { left: var(--xm); height: var(--hm); translate: calc((.5 - var(--p)) * var(--v) * 3.1vw) 0 } .polvo { left: var(--xm); width: 8vw; translate: calc((.5 - var(--p)) * var(--v) * 3.1vw + var(--dx) * 2.2) 0 }
+  .ancho img { aspect-ratio: 4/3 } .vuelo { margin-top: 44px; margin-bottom: -64px } .vuelo img { aspect-ratio: 1 }
+  .tres { grid-template-columns: 1fr; gap: 26px; margin-top: 32px } .tres p { font-size: 19px }
+  .cart { font-size: 28.2vw; margin-top: .72em; height: .8em } .agua { inset: -1.1em 0 .05em 0 } .pez { width: 1.12em; right: .74em } .olas { height: .17em } .olas svg { width: 600% }
+  .cifras { grid-template-columns: auto auto auto; justify-content: space-between; align-items: start; gap: 24px 12px; margin-top: 34px } .cifras div b { font-size: 54px } .cifras div > span { font-size: 17px }
+  .cifras p { grid-column: 1/-1; font-size: 18px } .cifras .bot { grid-column: 1/-1 } .pano img { aspect-ratio: 4/5 } .cora { width: 11vw }
+  @keyframes cora { 0% { opacity: 0; transform: scale(.2) } 9% { opacity: 1; transform: translateY(-5vw) scale(1.15) } 15% { transform: translateY(-8vw) scale(1) } 55% { opacity: 1; transform: translate(var(--dx), -34vw) rotate(9deg) } 100% { opacity: 0; transform: translate(0, -62vw) rotate(-7deg) scale(.9) } }
+  .partido { margin-top: 44px; margin-bottom: -64px } .partido img { aspect-ratio: 1.1 } .partido .pausa { bottom: 14px }
+  .linea.fija { inset: 0; height: 100% }
+  .sub { font-size: 18px; margin-bottom: 26px } .fila { flex-direction: column; gap: 28px; margin-bottom: 28px } .fila figure { flex: none }
+  .fila .med { margin: 0 calc(-1 * var(--m)); width: calc(100% + 2 * var(--m)) }
+  /* ampliada llena la pantalla de alto y se arrastra de lado */
+  #visor { max-width: 100vw; max-height: 100vh; margin: auto 0 } #visor button { width: max-content } #visor img { max-width: none; max-height: none; height: 66vh; height: 66svh } #visor small { position: sticky; left: 0; width: 100vw }
+  .rej { grid-template-columns: 1fr; gap: 28px } .rej > li, .rej > .g { grid-column: auto } .rej h3, .rej .g h3 { font-size: 21px }
+  .rej .med2 { margin: 0 calc(-1 * var(--m)) }
+  #otros .rej > li:not(.g) a { display: grid; grid-template-columns: 42% 1fr; gap: 2px 16px; align-content: center } #otros .rej > li:not(.g) picture { grid-row: 1 / 3 }
+  #otros .rej > li:not(.g) h3 { font-size: 18px; margin: 0; align-self: end } #otros .rej > li:not(.g) p { font-size: 16px }
+  .sync .duo { height: auto; margin-top: 30px } .sync .cod { position: static; padding: 20px var(--m) 26px; font-size: 17px } .sync .dos .cod { padding-top: calc(20px + var(--n)) } .sync .linea { top: calc(50% - var(--n)) }
+  .gs { grid-template-columns: 1fr; gap: 24px; margin-top: 28px } .gs p { font-size: 19px }
+  .fin .duo { height: auto } .fin .mitad .foto { height: auto; aspect-ratio: 16/10 } .fin .linea { top: calc(62.5vw + 51.5px) } .fle { width: 78px; left: 78%; top: calc(62.5vw + 43px); --gi: 90deg }
+  .cta { grid-template-columns: 1fr; padding-top: 38px; gap: 18px } .nomd { font-size: 16.2vw } .cta p { font-size: 19px } .cta .bot { width: 100% }
+  .pies { padding-top: 34px } .prem { flex-wrap: wrap } .prem p { flex-basis: 100% }
+}
+
+/* ---------- moviles muy estrechos ---------- */
+@media (max-width: 380px) { .marca small { display: none } .marca b { font-size: 15px } .barra .bot.s { padding: 0 11px; font-size: 15px } }
+@media (max-width: 345px) { .marca b { display: none } .noms { font-size: 17vw } }
+
+/* ---------- quien pide menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important }
+  .caza img { translate: none } .vida, .cora, .polvo { display: none }
+}
+</style>
 </head>
 <body>
 
 <a class="saltar" href="#contenido"><span class="en">Skip to content</span><span class="es">Saltar al contenido</span></a>
 
 <header class="barra">
-  <a class="marca t" href="#inicio"><img src="img/cara.webp" alt="" width="44" height="44">DevManyPB</a>
+  <a class="marca" href="#inicio"><img src="img/cara.webp" alt="" width="46" height="46"><span><b class="t">DevManyPB</b><small><i class="luz"></i><span class="en">Open for commissions</span><span class="es">Acepto encargos</span></small></span></a>
+  <!-- --c es el color de la ficha en cada seccion y --ct el de su letra -->
   <nav aria-label="Menu">
-    <a href="#ragdoll"><span class="en">Games</span><span class="es">Juegos</span></a>
-    <a href="#ui">UI</a>
-    <a href="#sistemas"><span class="en">Systems</span><span class="es">Sistemas</span></a>
-    <a href="#sync">SyncRbx</a>
+    <span class="ficha" aria-hidden="true"></span>
+    <a href="#ragdoll" style="--c:#B2F05B;--ct:#10151E">Steal A Ragdoll</a>
+    <a href="#boat" style="--c:#2F6BFF;--ct:#fff">BOAT</a>
+    <a href="#ui" style="--c:#fff;--ct:#10151E">UI</a>
+    <a href="#sistemas" style="--c:#fff;--ct:#10151E"><span class="en">Systems</span><span class="es">Sistemas</span></a>
+    <a href="#sync" style="--c:#CFE0FF;--ct:#10151E">SyncRbx</a>
   </nav>
-  <button class="idioma" id="idioma" type="button" aria-label="ES, cambiar a español" data-es="EN, switch to English"><span class="en" lang="es">ES</span><span class="es" lang="en">EN</span></button>
+  <div class="idiomas" role="group" aria-label="Language" data-es="Idioma"><button type="button" data-l="en" lang="en" aria-label="EN, English" aria-pressed="true">EN</button><button type="button" data-l="es" lang="es" aria-label="ES, Español" aria-pressed="false">ES</button></div>
   <a class="bot s" href="#contacto"><span class="en">Hire me</span><span class="es">Contrátame</span></a>
+  <button class="abre" type="button" aria-label="Open the menu" data-es="Abrir el menú"><span><i></i><i></i><i></i></span></button>
+  <span class="xp" aria-hidden="true"><i></i></span>
 </header>
 
 <main id="contenido">
@@ -73,15 +473,15 @@
 <!-- ==================== PORTADA ==================== -->
 <div data-s="gris" class="portada" id="inicio">
   <div class="lema">
-    <h1 class="t"><span class="en">I make Roblox games: code, UI and animation.</span><span class="es">Hago juegos de Roblox: código, UI y animación.</span></h1>
+    <h1 class="t"><span class="en"><i class="w">I</i> <i class="w">make</i> <i class="w">Roblox</i> <i class="w">games:</i> <i class="w cod1"><i>code,</i></i> <a class="w tecla" href="#ui">UI</a> <i class="w">and</i> <i class="w onda">animation.</i></span><span class="es"><i class="w">Hago</i> <i class="w">juegos</i> <i class="w">de</i> <i class="w">Roblox:</i> <i class="w cod1"><i>código,</i></i> <a class="w tecla" href="#ui">UI</a> <i class="w">y</i> <i class="w onda">animación.</i></span></h1>
   </div>
   <div class="duo">
     <a class="mitad uno" href="#ragdoll">
-      <div class="foto"><img src="img/ragdoll-portada-960.webp" srcset="img/ragdoll-portada-960.webp 960w, img/ragdoll-portada-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 53vw" width="1600" height="900" fetchpriority="high" alt="A plain ragdoll earning $10 per second next to Star Whale, which earns 53.8 billion" data-es="Un ragdoll gris que da 10 dólares por segundo junto a Star Whale, que da 53.800 millones"></div>
+      <div class="foto" style="background-image:url(data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAACQBACdASoYAA4APvVkqk4qpaOiMAgBUB6JbACdH8D2UiI8EBjhNR1zUQCz5AAA/mCUDiWnc0BaC1v1gThw8bzPWP7ilb3cP9O9br9Ty7dSH7Eh/XsrxpKjdUYPJoK+22vehaG0xfAqypmupg5cjZW7Xs3yHWIgkzjz7v1vsuvEhhfufK4wzxNVLS4W/dxJ6PyTGEfiatXhNyrTn9/0p4aNfuMUKf7cl/H/XyFrEGk+nRllOictpqYn4C/V3NvT55e/h3Ho/wpnhpAA)"><picture><source type="image/avif" srcset="img/ragdoll-portada-800.avif 800w, img/ragdoll-portada-1200.avif 1200w, img/ragdoll-portada-1600.avif 1600w" sizes="(max-width: 700px) 68vw, 53vw"><img src="img/ragdoll-portada-960.webp" srcset="img/ragdoll-portada-960.webp 960w, img/ragdoll-portada-1600.webp 1600w" sizes="(max-width: 700px) 68vw, 53vw" width="1600" height="900" fetchpriority="high" alt="A plain ragdoll earning $10 per second next to Star Whale, which earns 53.8 billion" data-es="Un ragdoll gris que da 10 dólares por segundo junto a Star Whale, que da 53.800 millones"></picture></div>
       <div class="pie verde"><b class="t">Steal A Ragdoll</b><small><span class="en">I made all of it<br>27,000+ visits</span><span class="es">Lo hice entero<br>+27.000 visitas</span></small></div>
     </a>
     <a class="mitad dos" href="#boat">
-      <div class="foto"><img src="img/boat-portada-960.webp" srcset="img/boat-portada-960.webp 960w, img/boat-portada-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 53vw" width="1600" height="900" fetchpriority="high" alt="A captain hauling in a giant fish with a coral crown" data-es="Un capitán tira de la caña para sacar un pez gigante con corona de coral"></div>
+      <div class="foto" style="background-image:url(data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAADwBACdASoYAA4APvVkqk4qpaOiMAgBUB6JbACdMoMlxEA6UsCg5/TJcHF2HBEM/4AA+pkxnpnv4iA6f6d1VJ9Ij89poP0/bB9L5VMjS06FuAp5iGaHa0cCuP62gc9BokM0U+V6IFLY4J8IsbfLZIedAXAOn1N9N6e9jLXQeSdoZViovo3nBxNFobDWHzgNBlUqK3nnItGHnmcKF+3nP/hjKea/YecpaVU+Fb55lm+DTB/c/8/qQhB7lmMa9f4AAAA=)"><picture><source type="image/avif" srcset="img/boat-portada-800.avif 800w, img/boat-portada-1200.avif 1200w, img/boat-portada-1600.avif 1600w" sizes="(max-width: 700px) 68vw, 53vw"><img src="img/boat-portada-960.webp" srcset="img/boat-portada-960.webp 960w, img/boat-portada-1600.webp 1600w" sizes="(max-width: 700px) 68vw, 53vw" width="1600" height="900" fetchpriority="high" alt="A captain hauling in a giant fish with a coral crown" data-es="Un capitán tira de la caña para sacar un pez gigante con corona de coral"></picture></div>
       <div class="pie azul"><b class="t">BOAT</b><small><span class="en">My own game<br>36 fish, 4 zones</span><span class="es">Mi propio juego<br>36 peces, 4 zonas</span></small></div>
     </a>
     <svg class="linea" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -95,7 +495,7 @@
 <section data-s="gris" class="yo">
   <p class="frase en">I'm DevMany. I made all of <a class="k k1" href="#ragdoll">Steal A Ragdoll</a>, <a class="k k2" href="#boat">BOAT</a> is my fishing game, and I built <a class="k k3" href="#sync">SyncRbx</a> to link VS Code with Roblox Studio. I've been making games since 2018, and I'm <a class="sub1" href="#contacto">taking commissions</a> right now.</p>
   <p class="frase es">Soy DevMany. <a class="k k1" href="#ragdoll">Steal A Ragdoll</a> lo hice entero, <a class="k k2" href="#boat">BOAT</a> es mi juego de pesca y creé <a class="k k3" href="#sync">SyncRbx</a> para unir VS Code con Roblox Studio. Hago juegos desde 2018 y ahora mismo <a class="sub1" href="#contacto">acepto encargos</a>.</p>
-  <img class="av" src="img/avatar.webp" width="317" height="624" alt="DevManyPB's Roblox avatar: black cowboy hat and suit" data-es="El avatar de DevManyPB en Roblox: sombrero vaquero negro y traje">
+  <picture><source type="image/avif" srcset="img/avatar.avif"><img class="av" src="img/avatar.webp" width="317" height="624" alt="DevManyPB's Roblox avatar: black cowboy hat and suit" data-es="El avatar de DevManyPB en Roblox: sombrero vaquero negro y traje"></picture>
 </section>
 
 <!-- ==================== STEAL A RAGDOLL ==================== -->
@@ -104,13 +504,16 @@
 
   <!-- La persecucion: cada personaje lleva su sitio (--x), alto (--h), velocidad (--v) y paso (--f); --xm y --hm son los del movil -->
   <div class="sang caza" id="caza" aria-hidden="true">
-    <img src="img/yeti.webp" alt="" width="665" height="521" loading="lazy" style="--x:69vw;--h:97%;--xm:134vw;--hm:96%;--v:50;--f:2.1rad">
-    <img src="img/pirata.webp" alt="" width="770" height="683" loading="lazy" style="--x:47vw;--h:94%;--xm:89vw;--hm:94%;--v:42;--f:1.2rad">
-    <img src="img/granjero.webp" alt="" width="531" height="577" loading="lazy" style="--x:29vw;--h:86%;--xm:52vw;--hm:88%;--v:36;--f:.5rad">
-    <img src="img/huida.webp" alt="" width="798" height="720" loading="lazy" style="--x:3vw;--h:91%;--xm:2vw;--hm:94%;--v:30;--f:0rad">
+    <picture><source type="image/avif" srcset="img/yeti.avif"><img src="img/yeti.webp" alt="" width="665" height="521" loading="lazy" style="--x:69vw;--h:97%;--xm:134vw;--hm:96%;--v:50;--f:.3s"></picture>
+    <picture><source type="image/avif" srcset="img/pirata.avif"><img src="img/pirata.webp" alt="" width="770" height="683" loading="lazy" style="--x:47vw;--h:94%;--xm:89vw;--hm:94%;--v:42;--f:.26s"></picture>
+    <picture><source type="image/avif" srcset="img/granjero.avif"><img src="img/granjero.webp" alt="" width="531" height="577" loading="lazy" style="--x:29vw;--h:86%;--xm:52vw;--hm:88%;--v:36;--f:.23s"></picture>
+    <picture><source type="image/avif" srcset="img/huida.avif"><img src="img/huida.webp" alt="" width="798" height="720" loading="lazy" style="--x:3vw;--h:91%;--xm:2vw;--hm:94%;--v:30;--f:.2s"></picture>
   </div>
   <div class="sang clip ancho">
-    <video muted loop playsinline preload="none" poster="img/ragdoll-juego.webp" width="1280" height="538" aria-label="Gameplay: stealing an egg while the farmer chases the player" data-es="Partida: el jugador roba un huevo y el granjero lo persigue">
+    <picture><source type="image/avif" srcset="img/ragdoll-juego.avif"><img src="img/ragdoll-juego.webp" width="1280" height="538" loading="lazy" alt=""></picture>
+    <video muted loop playsinline preload="none" width="1280" height="538" aria-label="Gameplay: stealing an egg while the farmer chases the player" data-es="Partida: el jugador roba un huevo y el granjero lo persigue">
+      <source media="(max-width: 700px)" src="video/ragdoll-movil-av1.mp4" type='video/mp4; codecs="av01.0.04M.10"'>
+      <source media="(max-width: 700px)" src="video/ragdoll-movil.mp4" type="video/mp4">
       <source src="video/ragdoll-av1.mp4" type='video/mp4; codecs="av01.0.05M.10"'>
       <source src="video/ragdoll.mp4" type="video/mp4">
     </video>
@@ -140,15 +543,17 @@
     </div>
     <a class="bot" href="https://www.roblox.com/games/117030245660085/Steal-A-Ragdoll" target="_blank" rel="noopener"><span class="en">Play on Roblox</span><span class="es">Jugar en Roblox</span></a>
   </div>
-  <picture>
+  <div class="vuelo"><picture>
+    <source media="(max-width: 700px)" type="image/avif" srcset="img/mapa-movil.avif" width="800" height="800">
     <source media="(max-width: 700px)" srcset="img/mapa-movil.webp" width="800" height="800">
-    <img class="mapa" src="img/mapa-1000.webp" srcset="img/mapa-1000.webp 1000w, img/mapa-1904.webp 1904w" sizes="100vw" width="1904" height="800" loading="lazy" alt="The map from above: a farm, a western canyon, a cherry blossom valley and snowy peaks, one after another along the road" data-es="El mapa desde arriba: granja, cañón del oeste, valle de cerezos y picos nevados, uno detrás de otro a lo largo del camino">
-  </picture>
+    <source type="image/avif" srcset="img/mapa-1000.avif 1000w, img/mapa-1904.avif 1904w" sizes="100vw">
+    <img src="img/mapa-1000.webp" srcset="img/mapa-1000.webp 1000w, img/mapa-1904.webp 1904w" sizes="100vw" width="1904" height="800" loading="lazy" alt="The map from above: a farm, a western canyon, a cherry blossom valley and snowy peaks, one after another along the road" data-es="El mapa desde arriba: granja, cañón del oeste, valle de cerezos y picos nevados, uno detrás de otro a lo largo del camino">
+  </picture></div>
 </section>
 
 <!-- ==================== BOAT ==================== -->
 <section data-s="boat" id="boat">
-  <div class="cart" id="cart"><h2 class="t nomb">BOAT</h2><div class="agua"><img class="pez" src="img/pez.webp" alt="" width="766" height="937" loading="lazy"></div></div>
+  <div class="cart" id="cart"><h2 class="t nomb">BOAT</h2><div class="agua"><picture><source type="image/avif" srcset="img/pez.avif"><img class="pez" src="img/pez.webp" alt="" width="766" height="937" loading="lazy"></picture></div><div class="olas" aria-hidden="true"><svg viewBox="0 0 3600 100" preserveAspectRatio="none"><path d="M-200 34q50 -30 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0V140H-200z"/></svg><svg viewBox="0 0 3600 100" preserveAspectRatio="none"><path d="M-200 34q50 -30 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0V140H-200z"/></svg></div></div>
   <div class="cifras">
     <div><b class="t">36</b><span class="en">fish</span><span class="es">peces</span></div>
     <div><b class="t">10</b><span class="en">boats modeled</span><span class="es">barcos modelados</span></div>
@@ -158,7 +563,10 @@
   </div>
   <!-- El mismo barco de dia y de noche: dos partidas grabadas en el juego y unidas en un video. La linea sigue el corte. -->
   <div class="sang clip partido">
-    <video muted loop playsinline preload="none" poster="img/boat-juego.webp" width="1280" height="672" aria-label="Gameplay: the same boat sails by day on the left and through a rainy night on the right" data-es="Partida: el mismo barco navega de día a la izquierda y en una noche de lluvia a la derecha">
+    <picture><source type="image/avif" srcset="img/boat-juego.avif"><img src="img/boat-juego.webp" width="1280" height="672" loading="lazy" alt=""></picture>
+    <video muted loop playsinline preload="none" width="1280" height="672" aria-label="Gameplay: the same boat sails by day on the left and through a rainy night on the right" data-es="Partida: el mismo barco navega de día a la izquierda y en una noche de lluvia a la derecha">
+      <source media="(max-width: 700px)" src="video/boat-movil-av1.mp4" type='video/mp4; codecs="av01.0.04M.10"'>
+      <source media="(max-width: 700px)" src="video/boat-movil.mp4" type="video/mp4">
       <source src="video/boat-av1.mp4" type='video/mp4; codecs="av01.0.05M.10"'>
       <source src="video/boat.mp4" type="video/mp4">
     </video>
@@ -166,9 +574,11 @@
     <button class="pausa" type="button" aria-label="Pause the videos" data-es="Parar los vídeos"><svg class="parar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg><svg class="ver" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z"/></svg></button>
   </div>
 </section>
-<section class="pano" data-s="noche">
+<section class="pano" data-s="noche" data-n="boat">
   <picture>
+    <source media="(max-width: 700px)" type="image/avif" srcset="img/boat-gato-movil.avif" width="800" height="1000">
     <source media="(max-width: 700px)" srcset="img/boat-gato-movil.webp" width="900" height="1125">
+    <source type="image/avif" srcset="img/boat-gato-960.avif 960w, img/boat-gato-1600.avif 1600w" sizes="100vw">
     <img src="img/boat-gato-960.webp" srcset="img/boat-gato-960.webp 960w, img/boat-gato-1600.webp 1600w" sizes="100vw" width="1600" height="900" loading="lazy" alt="The captain and his cat on the boat at sunset" data-es="El capitán y su gato en el barco al atardecer">
   </picture>
 </section>
@@ -179,41 +589,41 @@
   <p class="sub"><span class="en">Screens from inside the games. Click one to enlarge it.</span><span class="es">Pantallas dentro de los juegos. Toca una para ampliarla.</span></p>
   <div class="fila">
     <figure>
-      <button class="med entera" type="button"><img src="img/ui-boat-grada-1920.webp" srcset="img/ui-boat-grada-1000.webp 1000w, img/ui-boat-grada-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 90vw" width="1920" height="1009" loading="lazy" alt="BOAT shipyard at night: paint swatches on the left, boat stats on the right, a carousel of boats below and the harbour lit with string lights" data-es="Astillero de BOAT de noche: pinturas a la izquierda, datos del barco a la derecha, carrusel de barcos abajo y el puerto con guirnaldas de luces"></button>
+      <button class="med entera" type="button" data-g="img/ui-boat-grada-1920"><picture><source type="image/avif" srcset="img/ui-boat-grada-1000.avif 1000w, img/ui-boat-grada-1920.avif 1920w" sizes="(max-width: 700px) 80vw, 90vw"><img src="img/ui-boat-grada-1920.webp" srcset="img/ui-boat-grada-1000.webp 1000w, img/ui-boat-grada-1920.webp 1920w" sizes="(max-width: 700px) 80vw, 90vw" width="1920" height="1009" loading="lazy" alt="BOAT shipyard at night: paint swatches on the left, boat stats on the right, a carousel of boats below and the harbour lit with string lights" data-es="Astillero de BOAT de noche: pinturas a la izquierda, datos del barco a la derecha, carrusel de barcos abajo y el puerto con guirnaldas de luces"></picture></button>
       <figcaption><b>BOAT</b><span class="en">Shipyard: spin the boat, try paints and compare stats.</span><span class="es">Astillero: giras el barco, pruebas pinturas y comparas sus datos.</span></figcaption>
     </figure>
   </div>
   <div class="fila">
     <figure>
-      <button class="med" type="button"><img src="img/ui-ragdoll.webp" width="940" height="589" loading="lazy" alt="Steal A Ragdoll index: grid of ragdolls by rarity, progress bar and rewards" data-es="Índice de Steal A Ragdoll: rejilla de ragdolls por rareza, barra de progreso y recompensas"></button>
+      <button class="med" type="button"><picture><source type="image/avif" srcset="img/ui-ragdoll.avif"><img src="img/ui-ragdoll.webp" width="940" height="589" loading="lazy" alt="Steal A Ragdoll index: grid of ragdolls by rarity, progress bar and rewards" data-es="Índice de Steal A Ragdoll: rejilla de ragdolls por rareza, barra de progreso y recompensas"></picture></button>
       <figcaption><b>Steal A Ragdoll</b><span class="en">Index: what you've hatched, what's missing and its reward.</span><span class="es">Índice: lo que ya tienes, lo que te falta y su premio.</span></figcaption>
     </figure>
     <figure>
-      <button class="med" type="button"><img src="img/ui-boat-coleccion.webp" width="1352" height="845" loading="lazy" alt="BOAT collection: 8 of 36 species found, a prize track and fish cards, with the missing ones as silhouettes" data-es="Colección de BOAT: 8 de 36 especies, un camino de premios y fichas de peces; los que faltan salen en silueta"></button>
+      <button class="med" type="button"><picture><source type="image/avif" srcset="img/ui-boat-coleccion.avif"><img src="img/ui-boat-coleccion.webp" width="1352" height="845" loading="lazy" alt="BOAT collection: 8 of 36 species found, a prize track and fish cards, with the missing ones as silhouettes" data-es="Colección de BOAT: 8 de 36 especies, un camino de premios y fichas de peces; los que faltan salen en silueta"></picture></button>
       <figcaption><b>BOAT</b><span class="en">Collection: each new species moves you closer to the next prize.</span><span class="es">Colección: cada especie nueva te acerca al siguiente premio.</span></figcaption>
     </figure>
   </div>
   <div class="fila">
     <figure>
-      <button class="med" type="button"><img src="img/ui-hormiga.webp" width="1300" height="790" loading="lazy" alt="Missions window: seven-day gift calendar, four missions with progress bars and claim buttons" data-es="Ventana de misiones: calendario de siete días, cuatro misiones con barra de progreso y botones para cobrar"></button>
+      <button class="med" type="button"><picture><source type="image/avif" srcset="img/ui-hormiga.avif"><img src="img/ui-hormiga.webp" width="1300" height="790" loading="lazy" alt="Missions window: seven-day gift calendar, four missions with progress bars and claim buttons" data-es="Ventana de misiones: calendario de siete días, cuatro misiones con barra de progreso y botones para cobrar"></picture></button>
       <figcaption><b>Excava tu hormiga</b><span class="en">Missions: daily gift, progress and what's ready to claim.</span><span class="es">Misiones: regalo diario, progreso y lo que ya puedes cobrar.</span></figcaption>
     </figure>
     <figure>
-      <button class="med" type="button"><img src="img/ui-boat-tienda.webp" width="1388" height="867" loading="lazy" alt="BOAT's Captain's Shop: starter pack on top, two passes below and five tabs on the left" data-es="Tienda del Capitán de BOAT: pack inicial arriba, dos pases debajo y cinco pestañas a la izquierda"></button>
+      <button class="med" type="button"><picture><source type="image/avif" srcset="img/ui-boat-tienda.avif"><img src="img/ui-boat-tienda.webp" width="1388" height="867" loading="lazy" alt="BOAT's Captain's Shop: starter pack on top, two passes below and five tabs on the left" data-es="Tienda del Capitán de BOAT: pack inicial arriba, dos pases debajo y cinco pestañas a la izquierda"></picture></button>
       <figcaption><b>BOAT</b><span class="en">Shop: starter pack, passes, boosts and codes.</span><span class="es">Tienda: pack inicial, pases, impulsos y códigos.</span></figcaption>
     </figure>
   </div>
   <div class="fila">
     <figure>
-      <button class="med" type="button"><img src="img/ui-boat-estelas.webp" width="1201" height="753" loading="lazy" alt="BOAT trail shop at night: eight trails on the left and a boat leaving a glowing blue wake" data-es="Tienda de estelas de BOAT de noche: ocho estelas a la izquierda y un barco que deja un rastro azul brillante"></button>
+      <button class="med" type="button"><picture><source type="image/avif" srcset="img/ui-boat-estelas.avif"><img src="img/ui-boat-estelas.webp" width="1201" height="753" loading="lazy" alt="BOAT trail shop at night: eight trails on the left and a boat leaving a glowing blue wake" data-es="Tienda de estelas de BOAT de noche: ocho estelas a la izquierda y un barco que deja un rastro azul brillante"></picture></button>
       <figcaption><b>BOAT</b><span class="en">Trail shop: the boat sails while you choose, by day or by night.</span><span class="es">Tienda de estelas: el barco navega mientras eliges, de día o de noche.</span></figcaption>
     </figure>
     <figure>
-      <button class="med" type="button"><img src="img/ui-boat-carga.webp" width="1201" height="753" loading="lazy" alt="BOAT loading screen: 3D boat on cartoon waves and a fish swimming along the bar" data-es="Pantalla de carga de BOAT: barco en 3D sobre olas de dibujo y un pez que nada por la barra"></button>
+      <button class="med" type="button"><picture><source type="image/avif" srcset="img/ui-boat-carga.avif"><img src="img/ui-boat-carga.webp" width="1201" height="753" loading="lazy" alt="BOAT loading screen: 3D boat on cartoon waves and a fish swimming along the bar" data-es="Pantalla de carga de BOAT: barco en 3D sobre olas de dibujo y un pez que nada por la barra"></picture></button>
       <figcaption><b>BOAT</b><span class="en">Loading screen: a fish swims along the bar.</span><span class="es">Pantalla de carga: un pez nada por la barra.</span></figcaption>
     </figure>
     <figure>
-      <button class="med" type="button"><img src="img/ui-shangree.webp" width="1077" height="673" loading="lazy" alt="Shangree Land main menu with three buttons" data-es="Menú principal de Shangree Land con tres botones"></button>
+      <button class="med" type="button"><picture><source type="image/avif" srcset="img/ui-shangree.avif"><img src="img/ui-shangree.webp" width="1077" height="673" loading="lazy" alt="Shangree Land main menu with three buttons" data-es="Menú principal de Shangree Land con tres botones"></picture></button>
       <figcaption><b>Shangree Land</b><span class="en">Main menu with the character on stage.</span><span class="es">Menú principal con el personaje en escena.</span></figcaption>
     </figure>
   </div>
@@ -224,12 +634,12 @@
   <h2 class="t sec"><span class="en">Systems</span><span class="es">Sistemas</span></h2>
   <p class="sub"><span class="en">All of it is real gameplay.</span><span class="es">Todo es juego real.</span></p>
   <ul class="rej">
-    <li><div class="med2"><video muted loop playsinline preload="none" poster="img/sis-guardian.webp" src="video/sis-guardian.mp4" width="720" height="406" aria-label="The player runs from the guardian with an egg in hand" data-es="El jugador huye del guardián con un huevo en las manos"></video></div><h3 class="t"><span class="en">Guardians that chase you</span><span class="es">Guardianes que te persiguen</span></h3><p>Steal A Ragdoll. <span class="en">You grab an egg, the guardian wakes up and runs after you to the safe zone.</span><span class="es">Coges un huevo, el guardián se despierta y corre detrás de ti hasta la zona segura.</span></p></li>
-    <li><div class="med2"><video muted loop playsinline preload="none" poster="img/sis-huevo.webp" src="video/sis-huevo.mp4" width="720" height="406" aria-label="An egg grows, bursts and a ragdoll comes out" data-es="Un huevo crece, estalla y sale un ragdoll"></video></div><h3 class="t"><span class="en">Eggs that hatch</span><span class="es">Huevos que eclosionan</span></h3><p>Steal A Ragdoll. <span class="en">The egg shakes, bursts and a ragdoll jumps out. The rarer it is, the bigger the show.</span><span class="es">El huevo tiembla, estalla y sale el ragdoll. Cuanto más raro, más espectáculo.</span></p></li>
-    <li><div class="med2"><video muted loop playsinline preload="none" poster="img/sis-hormigas.webp" src="video/sis-hormigas.mp4" width="720" height="404" aria-label="Several ants dig in the plot next to the player" data-es="Varias hormigas cavan en la parcela junto al jugador"></video></div><h3 class="t"><span class="en">Ants that dig with you</span><span class="es">Hormigas que cavan contigo</span></h3><p>Excava tu hormiga. <span class="en">The ones you equip follow you and dig on their own in your plot.</span><span class="es">Las que equipas te siguen y cavan solas en tu parcela.</span></p></li>
-    <li><div class="med2"><img src="img/sis-bodega.webp" width="960" height="540" loading="lazy" alt="BOAT's cargo hold: a grid shaped like the hull with fish, an engine, a lamp and a fishing rod inside" data-es="La bodega de BOAT: casillas con la forma del casco, con peces, un motor, un farol y una caña dentro"></div><h3 class="t"><span class="en">A hold you have to pack</span><span class="es">Bodega por casillas</span></h3><p>BOAT. <span class="en">Fish and gear take up squares inside the hull, so you turn them and make them fit.</span><span class="es">Los peces y el equipo ocupan casillas dentro del casco: los giras y los encajas.</span></p></li>
-    <li><div class="med2"><video muted loop playsinline preload="none" poster="img/sis-golpe.webp" src="video/sis-golpe.mp4" width="720" height="406" aria-label="A bat hit knocks another player down" data-es="Un batazo tira al suelo a otro jugador"></video></div><h3 class="t"><span class="en">Ragdoll physics</span><span class="es">Física de muñeco</span></h3><p>Steal A Ragdoll. <span class="en">A bat hit drops you like a rag doll and you get up where you landed.</span><span class="es">Un batazo te tira como a un muñeco de trapo y te levantas donde caíste.</span></p></li>
-    <li><div class="med2"><video muted loop playsinline preload="none" poster="img/sis-corral.webp" src="video/sis-corral.mp4" width="720" height="406" aria-label="The pen fills with ragdolls after pressing Equip Best" data-es="El corral se llena de ragdolls al pulsar Equip Best"></video></div><h3 class="t"><span class="en">A pen full of life</span><span class="es">Un corral con vida</span></h3><p>Steal A Ragdoll. <span class="en">One button sends in your best ragdolls. They walk, trip, talk and earn money every second.</span><span class="es">Un botón mete a tus mejores ragdolls. Pasean, tropiezan, hablan y dan dinero cada segundo.</span></p></li>
+    <li><div class="med2"><picture><source type="image/avif" srcset="img/sis-guardian.avif"><img src="img/sis-guardian.webp" width="640" height="360" loading="lazy" alt=""></picture><video muted loop playsinline preload="none" width="560" height="316" aria-label="The player runs from the guardian with an egg in hand" data-es="El jugador huye del guardián con un huevo en las manos"><source src="video/sis-guardian-av1.mp4" type='video/mp4; codecs="av01.0.01M.10"'><source src="video/sis-guardian.mp4" type="video/mp4"></video></div><h3 class="t"><span class="en">Guardians that chase you</span><span class="es">Guardianes que te persiguen</span></h3><p>Steal A Ragdoll. <span class="en">You grab an egg, the guardian wakes up and runs after you to the safe zone.</span><span class="es">Coges un huevo, el guardián se despierta y corre detrás de ti hasta la zona segura.</span></p></li>
+    <li><div class="med2"><picture><source type="image/avif" srcset="img/sis-huevo.avif"><img src="img/sis-huevo.webp" width="640" height="360" loading="lazy" alt=""></picture><video muted loop playsinline preload="none" width="560" height="316" aria-label="An egg grows, bursts and a ragdoll comes out" data-es="Un huevo crece, estalla y sale un ragdoll"><source src="video/sis-huevo-av1.mp4" type='video/mp4; codecs="av01.0.01M.10"'><source src="video/sis-huevo.mp4" type="video/mp4"></video></div><h3 class="t"><span class="en">Eggs that hatch</span><span class="es">Huevos que eclosionan</span></h3><p>Steal A Ragdoll. <span class="en">The egg shakes, bursts and a ragdoll jumps out. The rarer it is, the bigger the show.</span><span class="es">El huevo tiembla, estalla y sale el ragdoll. Cuanto más raro, más espectáculo.</span></p></li>
+    <li><div class="med2"><picture><source type="image/avif" srcset="img/sis-hormigas.avif"><img src="img/sis-hormigas.webp" width="640" height="360" loading="lazy" alt=""></picture><video muted loop playsinline preload="none" width="560" height="316" aria-label="Several ants dig in the plot next to the player" data-es="Varias hormigas cavan en la parcela junto al jugador"><source src="video/sis-hormigas-av1.mp4" type='video/mp4; codecs="av01.0.01M.10"'><source src="video/sis-hormigas.mp4" type="video/mp4"></video></div><h3 class="t"><span class="en">Ants that dig with you</span><span class="es">Hormigas que cavan contigo</span></h3><p>Excava tu hormiga. <span class="en">The ones you equip follow you and dig on their own in your plot.</span><span class="es">Las que equipas te siguen y cavan solas en tu parcela.</span></p></li>
+    <li><div class="med2"><picture><source type="image/avif" srcset="img/sis-bodega.avif"><img src="img/sis-bodega.webp" width="960" height="540" loading="lazy" alt="BOAT's cargo hold: a grid shaped like the hull with fish, an engine, a lamp and a fishing rod inside" data-es="La bodega de BOAT: casillas con la forma del casco, con peces, un motor, un farol y una caña dentro"></picture></div><h3 class="t"><span class="en">A hold you have to pack</span><span class="es">Bodega por casillas</span></h3><p>BOAT. <span class="en">Fish and gear take up squares inside the hull, so you turn them and make them fit.</span><span class="es">Los peces y el equipo ocupan casillas dentro del casco: los giras y los encajas.</span></p></li>
+    <li><div class="med2"><picture><source type="image/avif" srcset="img/sis-golpe.avif"><img src="img/sis-golpe.webp" width="640" height="360" loading="lazy" alt=""></picture><video muted loop playsinline preload="none" width="560" height="316" aria-label="A bat hit knocks another player down" data-es="Un batazo tira al suelo a otro jugador"><source src="video/sis-golpe-av1.mp4" type='video/mp4; codecs="av01.0.01M.10"'><source src="video/sis-golpe.mp4" type="video/mp4"></video></div><h3 class="t"><span class="en">Ragdoll physics</span><span class="es">Física de muñeco</span></h3><p>Steal A Ragdoll. <span class="en">A bat hit drops you like a rag doll and you get up where you landed.</span><span class="es">Un batazo te tira como a un muñeco de trapo y te levantas donde caíste.</span></p></li>
+    <li><div class="med2"><picture><source type="image/avif" srcset="img/sis-corral.avif"><img src="img/sis-corral.webp" width="640" height="360" loading="lazy" alt=""></picture><video muted loop playsinline preload="none" width="560" height="316" aria-label="The pen fills with ragdolls after pressing Equip Best" data-es="El corral se llena de ragdolls al pulsar Equip Best"><source src="video/sis-corral-av1.mp4" type='video/mp4; codecs="av01.0.01M.10"'><source src="video/sis-corral.mp4" type="video/mp4"></video></div><h3 class="t"><span class="en">A pen full of life</span><span class="es">Un corral con vida</span></h3><p>Steal A Ragdoll. <span class="en">One button sends in your best ragdolls. They walk, trip, talk and earn money every second.</span><span class="es">Un botón mete a tus mejores ragdolls. Pasean, tropiezan, hablan y dan dinero cada segundo.</span></p></li>
   </ul>
 </section>
 
@@ -268,19 +678,19 @@
 <section data-s="gris" id="otros">
   <h2 class="t sec" style="margin-bottom:32px"><span class="en">More games I worked on</span><span class="es">Otros juegos en los que trabajé</span></h2>
   <ul class="rej">
-    <li class="g"><a href="https://www.roblox.com/games/88350759056198/Excava-tu-hormiga" target="_blank" rel="noopener"><img src="img/hormiga.webp" width="1070" height="602" loading="lazy" alt=""><h3 class="t">Excava tu hormiga</h3><p><span class="en">2026. Full-stack: code and UI. 86 ants to collect.</span><span class="es">2026. Fullstack: código y UI. 86 hormigas para coleccionar.</span></p></a></li>
-    <li class="g"><a href="https://www.roblox.com/games/94068794823958/Voz-Hispana" target="_blank" rel="noopener"><img src="img/voz.webp" width="767" height="432" loading="lazy" alt=""><h3 class="t">Voz Hispana</h3><p><span class="en">Programmer: I built its drawing system. 17,000+ visits.</span><span class="es">Programador: hice su sistema de dibujos. +17.000 visitas.</span></p></a></li>
-    <li><a href="https://www.roblox.com/games/15846031887/The-Disaster" target="_blank" rel="noopener"><img src="img/disaster.webp" width="767" height="432" loading="lazy" alt=""><h3 class="t">The Disaster</h3><p><span class="en">2024. Scripter and UI designer, team of 4.</span><span class="es">2024. Scripter y diseñador de UI, equipo de 4.</span></p></a></li>
-    <li><a href="https://www.roblox.com/games/139773744140396/Detective-Jack" target="_blank" rel="noopener"><img src="img/jack.webp" width="767" height="432" loading="lazy" alt=""><h3 class="t">Detective Jack</h3><p><span class="en">2025. Scripter, team of 5.</span><span class="es">2025. Scripter, equipo de 5.</span></p></a></li>
-    <li><a href="https://www.roblox.com/games/5855555281/Blox-Nights" target="_blank" rel="noopener"><img src="img/blox.webp" width="767" height="432" loading="lazy" alt=""><h3 class="t">Blox Nights</h3><p><span class="en">2020. Horror. Additional programming.</span><span class="es">2020. Terror. Programación adicional.</span></p></a></li>
+    <li class="g"><a href="https://www.roblox.com/games/88350759056198/Excava-tu-hormiga" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="img/hormiga.avif"><img src="img/hormiga.webp" width="1070" height="602" loading="lazy" alt=""></picture><h3 class="t">Excava tu hormiga</h3><p><span class="en">2026. Full-stack: code and UI. 86 ants to collect.</span><span class="es">2026. Fullstack: código y UI. 86 hormigas para coleccionar.</span></p></a></li>
+    <li class="g"><a href="https://www.roblox.com/games/94068794823958/Voz-Hispana" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="img/voz.avif"><img src="img/voz.webp" width="767" height="432" loading="lazy" alt=""></picture><h3 class="t">Voz Hispana</h3><p><span class="en">Programmer: I built its drawing system. 17,000+ visits.</span><span class="es">Programador: hice su sistema de dibujos. +17.000 visitas.</span></p></a></li>
+    <li><a href="https://www.roblox.com/games/15846031887/The-Disaster" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="img/disaster.avif"><img src="img/disaster.webp" width="767" height="432" loading="lazy" alt=""></picture><h3 class="t">The Disaster</h3><p><span class="en">2024. Scripter and UI designer, team of 4.</span><span class="es">2024. Scripter y diseñador de UI, equipo de 4.</span></p></a></li>
+    <li><a href="https://www.roblox.com/games/139773744140396/Detective-Jack" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="img/jack.avif"><img src="img/jack.webp" width="767" height="432" loading="lazy" alt=""></picture><h3 class="t">Detective Jack</h3><p><span class="en">2025. Scripter, team of 5.</span><span class="es">2025. Scripter, equipo de 5.</span></p></a></li>
+    <li><a href="https://www.roblox.com/games/5855555281/Blox-Nights" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="img/blox.avif"><img src="img/blox.webp" width="767" height="432" loading="lazy" alt=""></picture><h3 class="t">Blox Nights</h3><p><span class="en">2020. Horror. Additional programming.</span><span class="es">2020. Terror. Programación adicional.</span></p></a></li>
   </ul>
 </section>
 
 <!-- ==================== CONTACTO ==================== -->
 <section class="fin" data-s="pro" id="contacto">
   <div class="duo">
-    <div class="mitad uno"><div class="foto"><img src="img/tu-idea.webp" width="715" height="370" loading="lazy" alt="My avatar alone on an empty baseplate" data-es="Mi avatar solo en una baseplate vacía" style="object-position:50% 60%"></div><div class="pie"><b class="t"><span class="en">Your idea</span><span class="es">Tu idea</span></b></div></div>
-    <div class="mitad dos"><div class="foto"><img src="img/tu-juego.webp" width="1360" height="715" loading="lazy" alt="The same avatar on a pier in BOAT: a town, a boat, a lighthouse and the full interface" data-es="El mismo avatar en un muelle de BOAT: pueblo, barco, faro y toda la interfaz"></div><div class="pie"><b class="t"><span class="en">Your game</span><span class="es">Tu juego</span></b></div></div>
+    <div class="mitad uno"><div class="foto"><picture><source type="image/avif" srcset="img/tu-idea.avif"><img src="img/tu-idea.webp" width="715" height="370" loading="lazy" alt="My avatar alone on an empty baseplate" data-es="Mi avatar solo en una baseplate vacía" style="object-position:50% 60%"></picture></div><div class="pie"><b class="t"><span class="en">Your idea</span><span class="es">Tu idea</span></b></div></div>
+    <div class="mitad dos rj"><div class="foto"><picture><source type="image/avif" srcset="img/tu-juego.avif"><img src="img/tu-juego.webp" width="1360" height="715" loading="lazy" alt="The same avatar on a pier in BOAT: a town, a boat, a lighthouse and the full interface" data-es="El mismo avatar en un muelle de BOAT: pueblo, barco, faro y toda la interfaz"></picture></div><div class="pie"><b class="t"><span class="en">Your game</span><span class="es">Tu juego</span></b></div></div>
     <svg class="linea" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       <g class="h"><line class="n" x1="52.6" y1="-4" x2="47.4" y2="104"/><line class="w" x1="52.6" y1="-4" x2="47.4" y2="104"/></g>
       <g class="v"><line class="n" x1="-3" y1="103" x2="103" y2="-3"/><line class="w" x1="-3" y1="103" x2="103" y2="-3"/></g>
@@ -293,7 +703,7 @@
       <h2 class="t nomd">.devmany</h2>
     </div>
     <button class="bot" id="copiar" type="button"><span class="en">Copy username</span><span class="es">Copiar usuario</span></button>
-    <p class="aviso" id="aviso" role="status"></p>
+    <p class="sr" id="aviso" role="status"></p>
   </div>
   <div class="pies">
     <div class="prem">
@@ -310,8 +720,32 @@
 
 </main>
 
+<dialog id="menu" aria-label="Menu" data-es="Menú">
+  <div class="mt"><div class="idiomas" role="group" aria-label="Language" data-es="Idioma"><button type="button" data-l="en" lang="en" aria-label="EN, English" aria-pressed="true">EN</button><button type="button" data-l="es" lang="es" aria-label="ES, Español" aria-pressed="false">ES</button></div><button class="cierra" type="button" aria-label="Close the menu" data-es="Cerrar el menú">✕</button></div>
+  <a class="t" href="#ragdoll" style="--i:0;--c:#B2F05B">Steal A<br>Ragdoll<picture><source type="image/avif" srcset="img/huida.avif"><img src="img/huida.webp" width="798" height="720" loading="lazy" alt=""></picture></a>
+  <a class="t" href="#boat" style="--i:1;--c:#134FD7;--ct:#fff">BOAT<picture><source type="image/avif" srcset="img/pez.avif"><img src="img/pez.webp" width="766" height="937" loading="lazy" alt=""></picture></a>
+  <a class="t" href="#ui" style="--i:2;--c:#E6E9F3">UI</a>
+  <a class="t" href="#sistemas" style="--i:3;--c:#C3CCE0"><span class="en">Systems</span><span class="es">Sistemas</span></a>
+  <a class="t" href="#sync" style="--i:4;--c:#28344D;--ct:#fff">SyncRbx</a>
+  <a class="t" href="#contacto" style="--i:5;--c:#FCE70A">.devmany<small><span class="en">Open for commissions</span><span class="es">Acepto encargos</span></small></a>
+</dialog>
+
 <dialog id="visor"><button type="button" aria-label="Close" data-es="Cerrar"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><small><span class="en">Click to close</span><span class="es">Toca para cerrar</span></small></button></dialog>
 
-<script src="js/main.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "DevManyPB",
+  "alternateName": "DevMany",
+  "url": "https://devmanypb.github.io/MyPortfolio/",
+  "image": "https://devmanypb.github.io/MyPortfolio/img/icono-180.png",
+  "jobTitle": "Roblox game developer",
+  "description": "Roblox developer: programming, UI and animation. Author of Steal A Ragdoll, BOAT and SyncRbx.",
+  "knowsAbout": ["Roblox Studio", "Luau", "UI design", "Game development", "Animation"],
+  "knowsLanguage": ["es", "en"],
+  "sameAs": ["https://x.com/DevManyPB", "https://github.com/DevManyPB", "https://www.roblox.com/users/539504008/profile"]
+}
+</script>
 </body>
 </html>
